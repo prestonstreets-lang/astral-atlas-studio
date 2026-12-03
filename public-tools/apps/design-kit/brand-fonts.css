@@ -1,0 +1,5 @@
+/* Unmodified fonts from google/fonts; licenses and pinned source manifest in assets/fonts/. */
+@font-face{font-family:"Cinzel Decorative";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/CinzelDecorative-Bold.ttf") format("truetype")}
+@font-face{font-family:"Cinzel Decorative";font-style:normal;font-weight:900;font-display:swap;src:url("assets/fonts/CinzelDecorative-Black.ttf") format("truetype")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/PlayfairDisplay-variable.ttf") format("truetype")}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/Anton-Regular.ttf") format("truetype")}

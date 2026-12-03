@@ -1,0 +1,33 @@
+.alter-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.alter-transition[hidden] { display: none; }
+.alter-band, .alter-blade {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #07080a;
+}
+.alter-band { height: calc(50% + 1px); }
+.alter-band.upper { top: 0; border-bottom: 1.5px solid #ff5a1f; }
+.alter-band.lower { bottom: 0; border-top: 1.5px solid #31a8ff; }
+.alter-blade { inset: 0; height: 100%; }
+.alter-transition[data-kind="case"] .alter-blade,
+.alter-transition[data-kind="page"] .alter-band,
+.alter-transition[data-kind="page"] .alter-lock { display: none; }
+.alter-lock {
+  position: relative;
+  text-align: center;
+  max-width: min(90%, 920px);
+  padding: 13px 26px 17px;
+  background: #07080a;
+  color: #f2ede7;
+}
+.alter-lock-label { color: #ff743b; font: 10px/1.5 ui-monospace, monospace; letter-spacing: .12em; }
+.alter-lock-title { margin-top: 4px; font: 700 clamp(28px, 6vw, 85px)/.98 var(--title, Impact, sans-serif); text-transform: uppercase; overflow-wrap: anywhere; }

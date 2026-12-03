@@ -1,0 +1,137 @@
+/* AtlasMotion-style Architectural UI, Corner-Node Framing & Flipper Buttons */
+:root {
+  --am-bg: #141414;
+  --am-surface: #1b1c1f;
+  --am-ink: #f4f1ea;
+  --am-muted: rgba(244, 241, 234, 0.62);
+  --am-rule: rgba(244, 241, 234, 0.14);
+  --am-accent: #f4f1ea;
+}
+
+#background-grid.am-grid-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* AM-02: Vertical Character-Roll Flipper CTA */
+.is-flipper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  vertical-align: middle;
+}
+
+.is-flipper .am-flip-track {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.15;
+}
+
+.is-flipper .am-flip-primary,
+.is-flipper .am-flip-clone {
+  display: block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+}
+
+.is-flipper .am-flip-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+
+.is-flipper:hover .am-flip-primary,
+.is-flipper:focus-visible .am-flip-primary {
+  transform: translateY(-100%);
+}
+
+.is-flipper:hover .am-flip-clone,
+.is-flipper:focus-visible .am-flip-clone {
+  transform: translateY(-100%);
+}
+
+/* AM-03: ARIA-safe kinetic characters */
+.am-char-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.am-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+}
+
+.am-char.is-pending {
+  opacity: 0;
+  transform: translateY(105%);
+}
+
+/* AM-07: Hairline frame with corner anchor squares */
+.am-anchor-card {
+  position: relative;
+  border: 1px solid var(--am-rule);
+  background: rgba(20, 20, 22, 0.82);
+  padding: 20px;
+}
+
+.am-corner-node {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--am-ink);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.am-corner-node.tl { top: -3px; left: -3px; }
+.am-corner-node.tr { top: -3px; right: -3px; }
+.am-corner-node.bl { bottom: -3px; left: -3px; }
+.am-corner-node.br { bottom: -3px; right: -3px; }
+
+/* AM-06: 4-Stage Pinned Exploded Assembly Dots */
+.am-step-dots {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.am-step-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--am-muted);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.am-step-dot.is-active {
+  background: var(--am-ink);
+  border-color: var(--am-ink);
+  transform: scale(1.15);
+}
+
+/* AM-08: Gallery thumbnails */
+.am-gallery-thumb.is-active {
+  outline: 2px solid var(--am-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-flipper .am-flip-primary,
+  .is-flipper .am-flip-clone,
+  .am-char {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nebula Design Kit — Astral Core Mini Universe</title>
+  
+  <link rel="stylesheet" href="brand.css">
+  <style>
+    * { box-sizing: border-box; }
+    .kit-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 6rem;
+      display: grid;
+      gap: 2.2rem;
+    }
+    .kit-nav {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+    }
+    .kit-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--thread);
+    }
+    .kit-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      box-shadow: var(--glow-cyan-dyn);
+    }
+    .kit-links {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .kit-links a {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #dbe7ff;
+      text-decoration: none;
+      border: 1px solid rgb(245 199 106 / 0.32);
+      background: rgb(10 16 44 / 0.65);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .kit-links a:hover, .kit-links a:focus-visible {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan-dyn);
+    }
+    .kit-links a:focus-visible,
+    .color-pill:focus-visible,
+    .icon-cell:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    @media (max-width: 720px) {
+      .kit-nav { position: static; border-radius: 20px; padding: 0.75rem 0.9rem; }
+    }
+    .kit-main { display: grid; gap: 2.2rem; }
+
+    .kit-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .kit-hero { grid-template-columns: 1fr; } }
+
+    .kit-section {
+      display: grid;
+      gap: 1.15rem;
+    }
+    .kit-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .kit-sec-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      margin: 0.15rem 0 0;
+    }
+
+    /* Colour tokens */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.85rem;
+    }
+    .swatch-card {
+      padding: 0.85rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      background: rgb(10 16 44 / 0.82);
+      display: grid;
+      gap: 0.55rem;
+      font-family: var(--font-sans);
+    }
+    .swatch-chip {
+      height: 56px;
+      border-radius: 10px;
+      border: 1px solid rgb(255 255 255 / 0.22);
+    }
+    .swatch-card strong { font-size: 0.9rem; color: var(--thread); }
+    .swatch-card code { font-size: 0.76rem; color: var(--cyan); }
+
+    /* Icon picker */
+    .icon-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .color-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .color-pill {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgb(11 16 48 / 0.75);
+      color: var(--thread);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .color-pill.active {
+      border-color: var(--cyan);
+      background: rgb(20 184 196 / 0.25);
+      box-shadow: var(--glow-cyan-dyn);
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 0.75rem;
+    }
+    .icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 0.6rem;
+      border-radius: 14px;
+      border: 1px solid rgb(245 199 106 / 0.45);
+      background: linear-gradient(160deg, rgb(14 22 58 / 0.78), rgb(7 11 32 / 0.88));
+      color: var(--thread);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .icon-cell:hover, .icon-cell:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan-dyn);
+    }
+    .icon-cell code { font-size: 0.72rem; color: var(--gold); }
+    .icon-cell small { font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.25; }
+
+    /* Component showcase grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .type-row {
+      display: grid;
+      gap: 0.65rem;
+      padding: 1.15rem 1.3rem;
+      border-radius: 16px;
+      border: 1px solid rgb(245 199 106 / 0.42);
+      background: rgb(8 13 38 / 0.78);
+    }
+    .toast-copy {
+      position: fixed;
+      left: 50%;
+      bottom: 1.4rem;
+      transform: translateX(-50%);
+      z-index: 999;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--emerald);
+      background: rgb(8 18 42 / 0.95);
+      color: var(--emerald);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: var(--glow-emerald-dyn);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .toast-copy.show { opacity: 1; }
+  </style>
+</head>
+<body class="astral" data-theme-fab="on">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="kit-shell">
+    <!-- Top Nav -->
+    <header class="kit-nav nebula-card" role="banner">
+      <a class="kit-brand" href="#top">
+        <span data-nebula-icon="heart" data-size="28" aria-hidden="true"></span>
+        <div>
+          <span class="kicker" style="display:block;font-size:.72rem">Astral Core · Mini Universe</span>
+          <strong style="font-family:var(--font-sans);font-size:1rem">Nebula Design Kit</strong>
+        </div>
+      </a>
+      <nav class="kit-links" aria-label="Design kit sections">
+        <a href="#tokens">Tokens</a>
+        <a href="#typography">Typography</a>
+        <a href="#icons">SVG Icons</a>
+        <a href="#cards">Cards &amp; Tiles</a>
+        <a href="#controls">Buttons &amp; Chips</a>
+        <a href="#charts">Charts &amp; Gauges</a>
+        <a href="#weeks">Week Cards</a>
+        <a href="#chat">Coach Chat</a>
+      </nav>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        
+        
+      </div>
+    </header>
+
+    <main id="main" class="kit-main" tabindex="-1">
+    <!-- Hero + Inline Theme Customizer -->
+    <section id="top" class="kit-hero">
+      <div class="nebula-card" style="padding:1.8rem 1.85rem;display:grid;gap:1.1rem">
+        <div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">
+          <div class="nebula-wordmark-frame">
+            <span class="nebula-wordmark" style="font-size:1.65rem">NEBULA</span>
+          </div>
+          <span class="nebula-chip chip-gold">v2 Brand Lock Kit</span>
+          <span class="nebula-chip chip-cyan">31 SVG Icons</span>
+          <span class="nebula-chip chip-emerald">AA Contrast</span>
+        </div>
+        <h1 class="embroidered" style="font-size:clamp(2.4rem,5vw,3.8rem);margin:0">Design Ecosystem</h1>
+        <p style="font-family:var(--font-sans);color:#dbe7ff;margin:0;max-width:60ch;line-height:1.6">
+          Every colour token, embroidered headline, gold-hairline glass card, neon SVG line icon, projection chart, week card, and coach chat bubble from the Nebula reference set — editable in this browser.
+        </p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:.2rem">
+          <button type="button" class="btn btn-primary" id="btnPreviewGlow">Pulse Glow Boost</button>
+          <a href="#icons" class="btn btn-secondary">Browse 31 Line Icons</a>
+          <span class="nebula-chip chip-violet">
+            <span data-nebula-icon="heart-nebula" data-color="cyan" data-size="18"></span>
+            Discipline builds freedom.
+          </span>
+        </div>
+      </div>
+
+      <!-- Inline Live Theme Panel -->
+      <aside class="nebula-card alt" aria-label="Inline theme token editor" data-nebula-theme-inline></aside>
+    </section>
+
+    <!-- 1. Tokens -->
+    <section id="tokens" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">01 · Locked Palette &amp; Semantic Status</span>
+          <h2 class="embroidered">Colour Spectrum</h2>
+        </div>
+        <span class="nebula-chip chip-gold">Edit live in Theme Panel →</span>
+      </div>
+      <div class="swatch-grid" id="swatchGrid">
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--void)"></div><strong>Void</strong><code>--void · #050818</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--navy)"></div><strong>Deep Navy</strong><code>--navy · #0b1030</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--cyan);box-shadow:var(--glow-cyan-dyn)"></div><strong>Ion Cyan</strong><code data-swatch-val="cyan">--cyan</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--violet);box-shadow:var(--glow-violet-dyn)"></div><strong>Nebula Violet</strong><code data-swatch-val="violet">--violet</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--emerald);box-shadow:var(--glow-emerald-dyn)"></div><strong>Emerald Go</strong><code data-swatch-val="emerald">--emerald</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--gold);box-shadow:var(--glow-gold-dyn)"></div><strong>Solar Gold</strong><code data-swatch-val="gold">--gold</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--status-fried);box-shadow:var(--glow-fried-dyn)"></div><strong>Status: Fried</strong><code>--status-fried · #ff4d4d</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--status-worked)"></div><strong>Status: Worked</strong><code>--status-worked · #ffb938</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:var(--status-fresh)"></div><strong>Status: Fresh</strong><code>--status-fresh · #4df0ff</code></div>
+        <div class="swatch-card"><div class="swatch-chip" style="background:linear-gradient(135deg,var(--dusk-coral),var(--dusk-magenta))"></div><strong>Rooftop Dusk</strong><code>--dusk-coral / magenta</code></div>
+      </div>
+    </section>
+
+    <div class="nebula-heart-divider"><span data-nebula-icon="heart-nebula" data-color="cyan" data-size="34"></span></div>
+
+    <!-- 2. Typography & Embroidered Headlines -->
+    <section id="typography" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">02 · Typography Lock &amp; Patch Headlines</span>
+          <h2 class="embroidered">Headlines &amp; Voices</h2>
+        </div>
+        <span class="nebula-chip chip-cyan">Rule: One embroidered headline per view</span>
+      </div>
+      <div class="grid-2">
+        <div class="type-row">
+          <span class="kicker">Standard Embroidered (.embroidered · Thread Legacy)</span>
+          <div class="embroidered" style="font-size:clamp(2.2rem,4.5vw,3.3rem)">Your path</div>
+          <small style="font-family:var(--font-sans);color:var(--muted)">White thread fill + stitch-blue outline (#3b5bdb) + soft ambient glow.</small>
+        </div>
+        <div class="type-row">
+          <span class="kicker">Gold-Rimmed Embroidered (.embroidered-gold)</span>
+          <div class="embroidered-gold" style="font-size:clamp(2.2rem,4.5vw,3.3rem)">Check this</div>
+          <small style="font-family:var(--font-sans);color:var(--muted)">Used on confirmation &amp; highlight screens (pile-confirm-02).</small>
+        </div>
+        <div class="type-row">
+          <span class="kicker">Patch Banner (.patch-banner) &amp; Patch Pill (.patch-pill)</span>
+          <div style="display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;padding:.5rem .75rem">
+            <div class="patch-banner"><span class="embroidered" style="font-size:1.9rem">Nebula Coach</span></div>
+            <div class="patch-pill"><span class="embroidered" style="font-size:1.7rem">Bench Press</span></div>
+          </div>
+        </div>
+        <div class="type-row">
+          <span class="kicker">Celebration Two-Tone (.embroidered-celebration) &amp; Carved / Stone</span>
+          <div class="embroidered-celebration" style="font-size:2.4rem"><span class="word-gold">Nice</span><span class="word-cyan">work</span></div>
+          <div style="display:flex;gap:1.2rem;flex-wrap:wrap;align-items:baseline">
+            <span class="title-carved" style="font-size:1.5rem">Astral Core</span>
+            <span class="title-stone" style="font-size:1.45rem">92.5 KG · 1RM BENCH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nebula-heart-divider"><span data-nebula-icon="heart-nebula" data-color="violet" data-size="34"></span></div>
+
+    <!-- 3. SVG Line Icon Browser -->
+    <section id="icons" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">03 · Reusable SVG Line Icon Set (nebula-icons.js)</span>
+          <h2 class="embroidered">Icon Universe</h2>
+        </div>
+        <div class="icon-toolbar">
+          <div class="color-pills" role="group" aria-label="Icon colour preview">
+            <button type="button" class="color-pill active" data-icon-tint="default">Native</button>
+            <button type="button" class="color-pill" data-icon-tint="cyan">Cyan</button>
+            <button type="button" class="color-pill" data-icon-tint="violet">Violet</button>
+            <button type="button" class="color-pill" data-icon-tint="emerald">Emerald</button>
+            <button type="button" class="color-pill" data-icon-tint="gold">Gold</button>
+          </div>
+        </div>
+      </div>
+      <p style="font-family:var(--font-sans);color:var(--muted);margin:0;font-size:.9rem">
+        Click any icon to copy its drop-in HTML tag (<code>&lt;span data-nebula-icon="..."&gt;</code>) to your clipboard.
+      </p>
+      <div class="icon-grid" id="iconBrowserGrid"></div>
+    </section>
+
+    <div class="nebula-heart-divider"><span data-nebula-icon="heart-nebula" data-color="emerald" data-size="34"></span></div>
+
+    <!-- 4. Cards, Stat Tiles & Row List -->
+    <section id="cards" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">04 · Surfaces, HUD Panels &amp; Telemetry</span>
+          <h2 class="embroidered">Cards &amp; Stat Tiles</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <article class="nebula-card">
+          <span class="kicker">Gold-Hairline Glass</span>
+          <h3 style="font-family:var(--font-sans);margin:.35rem 0">Standard Card</h3>
+          <p style="font-family:var(--font-sans);color:var(--muted);font-size:.88rem;margin:0">Translucent navy over fixed nebula with gold hairline + inner frame.</p>
+        </article>
+        <article class="nebula-hud-card is-fresh">
+          <div style="display:flex;align-items:center;gap:.45rem;margin-bottom:.35rem">
+            <span data-nebula-icon="pulse-ecg" data-color="cyan" data-size="22"></span>
+            <span class="kicker" style="color:var(--cyan)">HUD · Fresh</span>
+          </div>
+          <strong style="font-family:var(--font-sans);font-size:1.3rem">Legs: FRESH</strong>
+          <p style="font-family:var(--font-sans);color:var(--muted);font-size:.85rem;margin:.25rem 0 0">Ready · 92%</p>
+        </article>
+        <article class="nebula-hud-card is-fried">
+          <span class="kicker" style="color:var(--status-fried-text)">HUD · Fried State</span>
+          <strong style="display:block;font-family:var(--font-sans);font-size:1.25rem;color:#ffb4b4;margin-top:.25rem">Chest &amp; Shoulders</strong>
+          <p style="font-family:var(--font-sans);color:#ffd2d2;font-size:.84rem;margin:.25rem 0 0">OVERTRAINED · 100%</p>
+        </article>
+        <article class="nebula-dusk-card">
+          <div style="display:flex;align-items:center;gap:.55rem;margin-bottom:.3rem">
+            <span data-nebula-icon="leaf" data-color="dusk" data-size="24"></span>
+            <span class="kicker" style="color:var(--dusk-amber)">Rooftop Dusk</span>
+          </div>
+          <strong style="font-family:var(--font-sans);font-size:1.2rem">Chill &amp; Confident</strong>
+          <p style="font-family:var(--font-sans);color:#f3e5ff;font-size:.84rem;margin:.25rem 0 0">Recovery Day overlay card.</p>
+        </article>
+      </div>
+
+      <!-- Stat Tiles + Reward Badges -->
+      <div class="grid-3">
+        <div class="nebula-stat-tile">
+          <span class="nebula-stat-label">1RM Bench</span>
+          <span class="nebula-stat-num">92.5<span class="unit">KG</span></span>
+        </div>
+        <div class="nebula-stat-tile tone-emerald">
+          <span class="nebula-stat-label">1RM Squat</span>
+          <span class="nebula-stat-num">115<span class="unit">KG</span></span>
+        </div>
+        <div class="nebula-stat-tile tone-violet">
+          <span class="nebula-stat-label">1RM Deadlift</span>
+          <span class="nebula-stat-num">140<span class="unit">KG</span></span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center">
+        <div class="nebula-reward-tile" style="--tilt:-3deg">
+          <span data-nebula-icon="flame" data-color="cyan" data-size="28"></span>
+          <div><small>Streak</small><strong>+1</strong></div>
+        </div>
+        <div class="nebula-reward-tile" style="--tilt:2.5deg">
+          <span data-nebula-icon="flame" data-color="gold" data-size="28"></span>
+          <div><small>Calories</small><strong>320</strong></div>
+        </div>
+      </div>
+
+      <!-- Pile Confirm Row List -->
+      <div class="nebula-card" style="max-width:680px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+          <span class="kicker">NEBULA · FITNESS</span>
+          <span class="nebula-chip chip-cyan">
+            <span data-nebula-icon="dumbbell" data-color="gold" data-size="18"></span>
+            12 sets · 4 lifts
+          </span>
+        </div>
+        <div class="nebula-row-list">
+          <div class="nebula-row-item">
+            <span data-nebula-icon="dumbbell" data-color="cyan" data-size="24"></span>
+            <span class="nebula-row-name">Bench Press</span>
+            <span class="nebula-row-detail">4×10</span>
+            <span class="nebula-row-dash" aria-hidden="true"></span>
+            <span class="nebula-row-val">135 lb</span>
+          </div>
+          <div class="nebula-row-item">
+            <span data-nebula-icon="dumbbell" data-color="violet" data-size="24"></span>
+            <span class="nebula-row-name">Squat</span>
+            <span class="nebula-row-detail">3×8</span>
+            <span class="nebula-row-dash" aria-hidden="true"></span>
+            <span class="nebula-row-val">225 lb</span>
+          </div>
+          <div class="nebula-row-item">
+            <span data-nebula-icon="dumbbell" data-color="emerald" data-size="24"></span>
+            <span class="nebula-row-name">Deadlift</span>
+            <span class="nebula-row-detail">3×5</span>
+            <span class="nebula-row-dash" aria-hidden="true"></span>
+            <span class="nebula-row-val">275 lb</span>
+          </div>
+          <div class="nebula-row-item">
+            <span data-nebula-icon="shield-check" data-color="emerald" data-size="24"></span>
+            <span class="nebula-row-name">Plank</span>
+            <span class="nebula-row-detail">2×45s</span>
+            <span class="nebula-row-dash" aria-hidden="true"></span>
+            <span class="nebula-row-val">Core</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Buttons & Chips -->
+    <section id="controls" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">05 · Actions &amp; Metadata Pills</span>
+          <h2 class="embroidered">Buttons &amp; Chips</h2>
+        </div>
+      </div>
+      <div class="nebula-card" style="display:grid;gap:1.1rem">
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-primary">Looks right</button>
+          <button type="button" class="btn btn-secondary">Fix something</button>
+          <button type="button" class="btn btn-drop">Drop it here</button>
+          <button type="button" class="btn btn-ghost">Log measurements</button>
+        </div>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center">
+          <span class="nebula-chip chip-cyan"><span data-nebula-icon="trend-up" data-color="cyan" data-size="16"></span>+12% EST.</span>
+          <span class="nebula-chip chip-violet"><span data-nebula-icon="dumbbell" data-color="violet" data-size="16"></span>PEAK: 105KG</span>
+          <span class="nebula-chip chip-violet"><span data-nebula-icon="shield-check" data-color="violet" data-size="16"></span>CONFIDENCE 90%</span>
+          <span class="nebula-chip chip-gold">re-tuned weekly</span>
+          <span class="nebula-chip chip-cyan"><span data-nebula-icon="link" data-color="cyan" data-size="15"></span>Study reference</span>
+          <span class="nebula-chip chip-violet"><span data-nebula-icon="link" data-color="violet" data-size="15"></span>Reading notes</span>
+          <span class="nebula-chip chip-emerald"><span data-nebula-icon="link" data-color="emerald" data-size="15"></span>Source example</span>
+          <span class="nebula-chip chip-emerald">Status: Stable</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Charts & Gauges -->
+    <section id="charts" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">06 · Data Visualisation</span>
+          <h2 class="embroidered">Charts &amp; Gauges</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <!-- Strength Projection Chart -->
+        <div class="nebula-chart-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:.65rem">
+              <span data-nebula-icon="crossed-dumbbells" data-color="gold" data-size="34"></span>
+              <strong class="title-stone" style="font-size:1.35rem;line-height:1.05">STRENGTH<br>PROJECTION</strong>
+            </div>
+            <span class="nebula-chip chip-gold">next 4 weeks</span>
+          </div>
+          <svg class="nebula-chart-svg" viewBox="0 0 560 220" role="img" aria-label="4 week strength projection line chart from W1 to W4">
+            <defs>
+              <linearGradient id="nebArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5ee7ff" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#14b8c4" stop-opacity="0.02"/>
+              </linearGradient>
+              <filter id="nebGlow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g stroke="rgba(159,176,216,0.16)" stroke-width="1">
+              <line x1="24" y1="30" x2="536" y2="30"/><line x1="24" y1="80" x2="536" y2="80"/>
+              <line x1="24" y1="130" x2="536" y2="130"/><line x1="24" y1="180" x2="536" y2="180"/>
+              <line x1="70" y1="20" x2="70" y2="180"/><line x1="210" y1="20" x2="210" y2="180"/>
+              <line x1="350" y1="20" x2="350" y2="180"/><line x1="490" y1="20" x2="490" y2="180"/>
+            </g>
+            <path d="M36 172 L78 142 L150 132 L212 92 L284 128 L350 74 L424 102 L492 54 L526 30 L526 180 L36 180 Z" fill="url(#nebArea)"/>
+            <polyline points="36,172 78,142 150,132 212,92 284,128 350,74 424,102 492,54 526,30" fill="none" stroke="#5ee7ff" stroke-width="3" filter="url(#nebGlow)"/>
+            <g fill="#f4f7ff" filter="url(#nebGlow)">
+              <circle cx="36" cy="172" r="4.5"/><circle cx="78" cy="142" r="4.5"/><circle cx="150" cy="132" r="4.5"/>
+              <circle cx="212" cy="92" r="5.5"/><circle cx="284" cy="128" r="4.5"/><circle cx="350" cy="74" r="5.5"/>
+              <circle cx="424" cy="102" r="4.5"/><circle cx="492" cy="54" r="5.5"/><circle cx="526" cy="30" r="6"/>
+            </g>
+            <g fill="#5ee7ff" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+              <text x="70" y="204">W1</text><text x="210" y="204">W2</text><text x="350" y="204">W3</text><text x="490" y="204">W4</text>
+            </g>
+          </svg>
+          <p class="nebula-chart-caption">a projection — not a promise</p>
+        </div>
+
+        <!-- Ring Gauges + Mini Volume Bars -->
+        <div class="nebula-card" style="display:grid;gap:1.1rem;align-content:space-between">
+          <div style="display:flex;justify-content:space-around;align-items:center;gap:1rem;flex-wrap:wrap">
+            <div class="nebula-ring-gauge" style="--gauge-size:150px">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(94,231,255,0.16)" stroke-width="8"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#gRec)" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="56"/>
+                <defs><linearGradient id="gRec" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4df0b0"/><stop offset="100%" stop-color="#5ee7ff"/></linearGradient></defs>
+              </svg>
+              <div class="gauge-center"><span class="gauge-val" style="color:var(--emerald)">82%</span><span class="gauge-sub">Recovery</span></div>
+            </div>
+            <div class="nebula-ring-gauge" style="--gauge-size:150px">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(139,92,246,0.22)" stroke-width="8"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#5ee7ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="78"/>
+              </svg>
+              <div class="gauge-center"><span class="gauge-val">90s</span><span class="gauge-sub">Rest</span></div>
+            </div>
+          </div>
+          <div>
+            <span class="kicker">Volume · Weekly Bars</span>
+            <div class="nebula-mini-bars" aria-label="Weekly training volume bars">
+              <i style="height:28%"></i><i style="height:48%"></i><i style="height:68%"></i>
+              <i style="height:42%"></i><i style="height:96%"></i><i style="height:74%"></i><i style="height:58%"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Week Cards ("Your path" + "Deload week") -->
+    <section id="weeks" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">07 · Adaptive Training &amp; Recovery Grids</span>
+          <h2 class="embroidered">Week Cards</h2>
+        </div>
+        <span class="nebula-chip chip-gold">re-tuned weekly</span>
+      </div>
+
+      <div class="week-grid-path">
+        <div class="week-card is-active"><span class="week-day">MON</span><span data-nebula-icon="dumbbell" data-color="cyan" data-size="44"></span><span class="week-label">Strength</span></div>
+        <div class="week-card"><span class="week-day">TUE</span><span data-nebula-icon="running-shoe" data-color="cyan" data-size="44"></span><span class="week-label">Run</span></div>
+        <div class="week-card"><span class="week-day">WED</span><span data-nebula-icon="lotus" data-color="emerald" data-size="44"></span><span class="week-label">Yoga</span></div>
+        <div class="week-card"><span class="week-day">THU</span><span data-nebula-icon="barbell" data-color="cyan" data-size="44"></span><span class="week-label">HIIT</span></div>
+        <div class="week-card"><span class="week-day">FRI</span><span data-nebula-icon="torso-core" data-color="violet" data-size="44"></span><span class="week-label">Core</span></div>
+        <div class="week-card"><span class="week-day">SAT</span><span data-nebula-icon="jump-rope" data-color="emerald" data-size="44"></span><span class="week-label">Mobility</span></div>
+        <div class="week-card"><span class="week-day">SUN</span><span data-nebula-icon="sprout" data-color="emerald" data-size="44"></span><span class="week-label">Recovery</span></div>
+        <div class="week-card is-ghost"><span class="week-day">FLEX</span><span data-nebula-icon="star-4pt" data-color="violet" data-size="28"></span><span class="week-label">Open Slot</span></div>
+      </div>
+
+      <div class="week-grid-deload">
+        <div class="week-card"><span class="week-day">MON</span><span data-nebula-icon="crescent-moon" data-color="cyan" data-size="32"></span><span class="week-label">Rest</span></div>
+        <div class="week-card"><span class="week-day">TUE</span><span data-nebula-icon="leaf" data-color="emerald" data-size="32"></span><span class="week-label">Mobility</span></div>
+        <div class="week-card"><span class="week-day">WED</span><span data-nebula-icon="walking" data-color="cyan" data-size="32"></span><span class="week-label">Walk 20m</span></div>
+        <div class="week-card"><span class="week-day">THU</span><span data-nebula-icon="stretch" data-color="cyan" data-size="32"></span><span class="week-label">Stretch</span></div>
+        <div class="week-card"><span class="week-day">FRI</span><span data-nebula-icon="crescent-moon" data-color="cyan" data-size="32"></span><span class="week-label">Rest</span></div>
+        <div class="week-card"><span class="week-day">SAT</span><span data-nebula-icon="lungs" data-color="cyan" data-size="32"></span><span class="week-label">Breathing</span></div>
+        <div class="week-card"><span class="week-day">SUN</span><span data-nebula-icon="sprout" data-color="emerald" data-size="32"></span><span class="week-label">Recovery</span></div>
+      </div>
+    </section>
+
+    <!-- 8. Chat Bubbles -->
+    <section id="chat" class="kit-section">
+      <div class="kit-sec-head">
+        <div>
+          <span class="kicker">08 · Conversational AI UI</span>
+          <h2 class="embroidered">Coach Chat</h2>
+        </div>
+      </div>
+      <div class="nebula-card" style="max-width:540px;display:grid;gap:1.1rem">
+        <div style="text-align:center;display:grid;justify-items:center;gap:.55rem">
+          <div class="patch-banner"><span class="embroidered" style="font-size:1.7rem">Nebula Coach</span></div>
+          <div style="display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-sans);color:var(--cyan);font-weight:700;font-size:.9rem">
+            <span data-nebula-icon="heart-nebula" data-color="cyan" data-size="20"></span>
+            Coach chat · sample
+          </div>
+        </div>
+        <div class="chat-thread">
+          <div class="chat-bubble chat-bubble-user"><strong>What could a daily goal look like?</strong></div>
+          <div class="chat-bubble chat-bubble-coach">
+            <strong>Try a short walk after lunch.</strong>
+            <div>
+              <span class="chat-typing-pill">
+                <span class="chat-typing-dots"><span></span><span></span><span></span></span>
+                Example response
+              </span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center">
+          <span class="nebula-chip chip-cyan"><span data-nebula-icon="link" data-color="cyan" data-size="14"></span>Study reference</span>
+          <span class="nebula-chip chip-violet"><span data-nebula-icon="link" data-color="violet" data-size="14"></span>Reading notes</span>
+          <span class="nebula-chip chip-emerald"><span data-nebula-icon="link" data-color="emerald" data-size="14"></span>Source example</span>
+        </div>
+        <div style="text-align:center"><span data-nebula-icon="heart-nebula" data-color="cyan" data-size="30"></span></div>
+        <div class="chat-reply-bar">
+          <input type="text" placeholder="Reply…" aria-label="Sample coach reply">
+          <button type="button" aria-label="Send message"><span data-nebula-icon="send" data-color="cyan" data-size="20"></span></button>
+        </div>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <div class="toast-copy" id="copyToast" role="status" aria-live="polite"></div>
+
+  <script src="nebula-icons.js"></script>
+  <script src="nebula-theme.js"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById('iconBrowserGrid');
+      var toast = document.getElementById('copyToast');
+      var activeTint = 'default';
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+      }
+
+      function renderIcons() {
+        var keys = Object.keys(window.NEBULA_ICONS || {});
+        grid.innerHTML = keys.map(function (key) {
+          var def = window.NEBULA_ICONS[key];
+          var color = activeTint === 'default' ? def.defaultColor : activeTint;
+          return '<button type="button" class="icon-cell" data-copy-icon="' + key + '" data-copy-color="' + color + '">' +
+            window.nebulaIcon(key, { color: color, size: 38 }) +
+            '<code>' + key + '</code>' +
+            '<small>' + def.label + '</small>' +
+          '</button>';
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-icon-tint]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-icon-tint]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeTint = btn.getAttribute('data-icon-tint');
+          renderIcons();
+        });
+      });
+
+      grid.addEventListener('click', function (e) {
+        var cell = e.target.closest('[data-copy-icon]');
+        if (!cell) return;
+        var name = cell.getAttribute('data-copy-icon');
+        var color = cell.getAttribute('data-copy-color');
+        var snippet = '<span data-nebula-icon="' + name + '" data-color="' + color + '" data-size="32"></span>';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(snippet).catch(function () {});
+        }
+        showToast('Copied: ' + name + ' (' + color + ')');
+      });
+
+      // Keep colour swatch hex codes synced with live theme tokens
+      function syncSwatches(state) {
+        if (!state) return;
+        ['cyan', 'violet', 'emerald', 'gold'].forEach(function (k) {
+          var el = document.querySelector('[data-swatch-val="' + k + '"]');
+          if (el) el.textContent = '--' + k + ' · ' + state[k];
+        });
+      }
+      document.addEventListener('nebula:theme', function (e) { syncSwatches(e.detail); });
+      if (window.NEBULA_THEME) syncSwatches(window.NEBULA_THEME.get());
+
+      document.getElementById('btnPreviewGlow').addEventListener('click', function () {
+        if (!window.NEBULA_THEME) return;
+        var cur = window.NEBULA_THEME.get();
+        window.NEBULA_THEME.set({ glow: cur.glow >= 1.5 ? 1 : 1.75 });
+      });
+
+      renderIcons();
+    })();
+  </script>
+</body>
+</html>

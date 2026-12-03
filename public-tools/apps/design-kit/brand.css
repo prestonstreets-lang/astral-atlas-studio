@@ -1,0 +1,1046 @@
+@import url("brand-fonts.css?v=87658fb2266a");
+/* Astral Core brand tokens — see BRAND.md */
+:root {
+  --void: #050818;
+  --navy: #0b1030;
+  --violet: #8b5cf6;
+  --violet-hi: #c4a1ff;
+  --cyan: #5ee7ff;
+  --teal: #14b8c4;
+  --emerald: #4df0b0;
+  --gold: #f5c76a;
+  --stitch: #3b5bdb;
+  --thread: #f4f7ff;
+  --muted: #9fb0d8;
+  --status-fried: #ff4d4d;
+  --status-fried-text: #ff9e9e;
+  --status-worked: #ffb938;
+  --status-fresh: #4df0ff;
+
+  /* The three brand typefaces — see BRAND.md "Typography lock" */
+  --font-carved: "Cinzel Decorative", "Cinzel", Georgia, serif;      /* Carved Current: flowing hero titles */
+  --font-thread: "Playfair Display", Georgia, serif;                 /* Thread Legacy: embroidered headings + body */
+  --font-stone: "Anton", "Bebas Neue", Impact, sans-serif;           /* Stone Pulse: numbers, labels, buttons */
+  --font-display: var(--font-thread);
+  --font-ui: var(--font-thread);
+
+  --radius-card: 18px;
+  --glow-cyan: 0 0 18px rgb(94 231 255 / 0.45);
+  --glow-violet: 0 0 22px rgb(139 92 246 / 0.5);
+}
+
+[hidden] { display: none !important; }
+
+html { background: var(--void); }
+
+body.astral {
+  margin: 0;
+  color: var(--thread);
+  font-family: var(--font-ui);
+  background: transparent;
+}
+
+.embroidered {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--thread);
+  -webkit-text-stroke: 2px var(--stitch);
+  paint-order: stroke fill;
+  text-shadow: 0 0 22px rgb(59 91 219 / 0.6), 0 2px 0 rgb(255 255 255 / 0.25);
+}
+
+.kicker {
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgb(20 28 70 / 0.7), rgb(8 12 36 / 0.75));
+  border: 1px solid rgb(245 199 106 / 0.55);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glow-violet), inset 0 0 30px rgb(94 231 255 / 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.stat-value {
+  color: var(--emerald);
+  font-weight: 700;
+  font-size: 2rem;
+  text-shadow: var(--glow-cyan);
+}
+
+.btn {
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  color: var(--thread);
+  font: 600 1rem var(--font-ui);
+  cursor: pointer;
+}
+.btn-primary { background: linear-gradient(135deg, rgb(10 116 132 / 0.90), rgb(18 118 96 / 0.84)); box-shadow: var(--glow-cyan); }
+.btn-secondary { background: linear-gradient(135deg, rgb(109 62 216 / 0.88), rgb(78 44 178 / 0.84)); box-shadow: var(--glow-violet); }
+.btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background: #0b1030;
+  color: var(--thread);
+  border: 2px solid var(--cyan);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--glow-cyan-dyn);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0.85rem;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===== Typography lock: Carved Current / Thread Legacy / Stone Pulse ===== */
+body.astral { font-family: var(--font-thread); font-weight: 500; line-height: 1.55; }
+
+h1, h2, h3, .title { font-weight: 900; letter-spacing: 0.01em; line-height: 1.05; margin: 0 0 0.4em; }
+
+/* Hero titles — Carved Current: jade-to-cyan carved gloss with gold hairline glow */
+.title-carved {
+  font-family: var(--font-carved);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.9),
+    0 0 2px var(--gold),
+    0 0 16px var(--cyan),
+    0 0 36px var(--emerald);
+  letter-spacing: 0.03em;
+}
+/* Section / patch titles — Thread Legacy: embroidered white thread, stitch-blue edge */
+.title-thread { font-family: var(--font-thread); font-weight: 900; text-transform: uppercase; }
+.title-thread { color: var(--thread); -webkit-text-stroke: 2px var(--stitch); paint-order: stroke fill;
+  text-shadow: 0 0 22px rgb(59 91 219 / 0.6); }
+/* Numbers, labels, buttons — Stone Pulse: obsidian-metal letters with amber crack glow */
+.title-stone, .stat-value, .kicker, .btn {
+  font-family: var(--font-stone); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.title-stone {
+  color: #dce4ff;
+  filter: drop-shadow(0 0 8px rgb(245 199 106 / 0.55));
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .title-stone:not([data-fx-done]),
+  .title-stone[data-fx-done] .fx-char {
+    background: linear-gradient(180deg, #ffffff, #b9c4e6 60%, #7f8cb8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (forced-colors: active) {
+    .title-stone,
+    .title-stone .fx-char {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      color: CanvasText;
+    }
+  }
+}
+
+/* Interactive letters (built by brand-type.js) */
+.fx-char, .fx-word { display: inline-block; white-space: pre; transition: transform 0.12s ease-out, filter 0.2s, color 0.2s; }
+.fx-char[data-hot], .fx-word[data-hot] { will-change: transform; filter: drop-shadow(0 0 10px var(--cyan)); }
+.title-carved .fx-char { -webkit-text-fill-color: inherit; }
+@media (prefers-reduced-motion: reduce) { .fx-char, .fx-word { transform: none !important; } }
+
+/* ===== Permanent nebula background system — NO BLANK SURFACES ===== */
+:root {
+  --nebula-a: radial-gradient(ellipse at 20% 10%, #173348, transparent 65%), linear-gradient(140deg, #090c24, #301536);
+  --nebula-b: radial-gradient(ellipse at 75% 80%, #154438, transparent 62%), linear-gradient(130deg, #201336, #081622);
+  --tint-deep: linear-gradient(160deg, rgb(5 8 24 / 0.55), rgb(5 8 24 / 0.72));
+  --tint-glass: linear-gradient(160deg, rgb(8 12 40 / 0.42), rgb(5 8 24 / 0.6));
+}
+
+/* Page: nebula backdrop that never repeats and never leaves the screen blank */
+body.astral {
+  background-color: var(--void);
+  background-image:
+    var(--tint-deep),
+    var(--nebula-b);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+body.astral.nebula-alt {
+  background-image: var(--tint-deep), var(--nebula-a);
+}
+
+/* Every surface (cards, panels, sections, nav, dialogs, inputs, chips) carries the nebula. */
+.glass-card, .card, .panel, .tile, .chip, .modal, .sheet, .bubble, .toast,
+body.astral dialog, body.astral input, body.astral select, body.astral textarea,
+.nebula-fill {
+  background-image: var(--tint-glass);
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  background-color: rgb(11 16 48 / 0.86);
+}
+/* Alternate flavour so neighbours don't look identical: violet/emerald tint on every 2nd surface */
+.glass-card:nth-child(even), .card:nth-child(even), .panel:nth-child(even), .tile:nth-child(even),
+.nebula-fill.alt { background-image: linear-gradient(160deg, rgb(22 14 58 / 0.55), rgb(6 14 38 / 0.72)); }
+/* Elements that must stay see-through (wrappers around full-bleed art/video) */
+.no-nebula, .no-nebula *, body.astral .no-nebula, body.astral .no-nebula * { background-image: none; }
+
+/* Fallback if a browser ignores fixed attachment (iOS Safari): scroll with the element */
+@supports (-webkit-touch-callout: none) {
+  body.astral, .glass-card, .card, .panel, .tile, .nebula-fill, body.astral section,
+  body.astral article, body.astral aside, body.astral header, body.astral footer { background-attachment: scroll; }
+}
+
+/* ===== Icon system (assets/brand/icons/*.jpg — dark icon frame with rounded corners) ===== */
+.icon { display: inline-block; width: var(--icon-size, 64px); height: var(--icon-size, 64px);
+  object-fit: contain; border-radius: 10px; box-shadow: 0 0 12px rgb(139 92 246 / 0.35); vertical-align: middle; }
+.icon-sm { --icon-size: 36px; } .icon-lg { --icon-size: 112px; } .icon-xl { --icon-size: 180px; }
+.icon-hover { transition: transform .25s cubic-bezier(.2,.9,.3,1.4), box-shadow .25s; }
+.icon-hover:hover, a:hover > .icon-hover, button:hover > .icon-hover { transform: translateY(-4px) scale(1.12) rotate(-3deg); box-shadow: 0 0 18px var(--cyan); }
+
+/* ==========================================================================
+   NEBULA DESIGN ECOSYSTEM ("MINI UNIVERSE") — Extended Tokens & Components
+   ========================================================================== */
+:root {
+  --glow-strength: 1;
+  --dusk-coral: #ff7e5f;
+  --dusk-magenta: #d946ef;
+  --dusk-amber: #fbbf24;
+  --border-gold: rgb(245 199 106 / 0.58);
+  --border-gold-strong: rgb(245 199 106 / 0.92);
+  --surface-glass: linear-gradient(160deg, rgb(18 26 68 / 0.72), rgb(7 11 32 / 0.84));
+  --font-sans: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Dynamic glow helpers driven by --glow-strength */
+  --glow-cyan-dyn: 0 0 calc(18px * var(--glow-strength)) color-mix(in srgb, var(--cyan) 50%, transparent);
+  --glow-violet-dyn: 0 0 calc(22px * var(--glow-strength)) color-mix(in srgb, var(--violet) 52%, transparent);
+  --glow-emerald-dyn: 0 0 calc(18px * var(--glow-strength)) color-mix(in srgb, var(--emerald) 48%, transparent);
+  --glow-gold-dyn: 0 0 calc(16px * var(--glow-strength)) color-mix(in srgb, var(--gold) 50%, transparent);
+  --glow-fried-dyn: 0 0 calc(20px * var(--glow-strength)) rgb(255 77 77 / 0.55);
+}
+
+/* Rooftop Dusk body backdrop mode */
+body.astral.nebula-dusk {
+  background-color: var(--void);
+  background-image:
+    linear-gradient(165deg, rgb(22 12 44 / 0.62), rgb(12 10 34 / 0.76)),
+    radial-gradient(65% 55% at 75% 28%, rgb(255 126 95 / 0.28), transparent 72%),
+    radial-gradient(60% 50% at 18% 20%, rgb(139 92 246 / 0.36), transparent 70%),
+    var(--nebula-a);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+/* Global video-loop kill switch from Live Theme Panel */
+body[data-loops="off"] video.nebula-bg-video {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* ---------- Embroidered & Patch Headline Treatments ---------- */
+.embroidered-gold {
+  font-family: var(--font-thread);
+  font-weight: 900;
+  color: var(--thread);
+  -webkit-text-stroke: 2.2px var(--gold);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 calc(18px * var(--glow-strength)) color-mix(in srgb, var(--gold) 65%, transparent),
+    0 2px 0 rgb(255 255 255 / 0.28);
+}
+
+.embroidered-celebration {
+  font-family: var(--font-thread);
+  font-weight: 900;
+  line-height: 1.05;
+  display: inline-flex;
+  gap: 0.28em;
+  flex-wrap: wrap;
+}
+.embroidered-celebration .word-gold {
+  color: #fde6a8;
+  -webkit-text-stroke: 2px #8a5a10;
+  paint-order: stroke fill;
+  text-shadow: 0 0 calc(22px * var(--glow-strength)) color-mix(in srgb, var(--gold) 70%, transparent);
+}
+.embroidered-celebration .word-cyan {
+  color: #a9f4ff;
+  -webkit-text-stroke: 2px #1a5c8a;
+  paint-order: stroke fill;
+  text-shadow: 0 0 calc(22px * var(--glow-strength)) color-mix(in srgb, var(--cyan) 70%, transparent);
+}
+
+/* Scalloped winged fabric banner ("Nebula Coach") */
+.patch-banner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 2.4rem;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.035) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #16234e, #0c1434);
+  border: 2.5px solid var(--gold);
+  outline: 2px dashed rgb(245 199 106 / 0.45);
+  outline-offset: -7px;
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 0.55),
+    var(--glow-gold-dyn),
+    inset 0 0 22px rgb(94 231 255 / 0.14);
+}
+.patch-banner::before,
+.patch-banner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 68%;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #16234e, #0c1434);
+  border: 2px solid var(--gold);
+  z-index: -1;
+}
+.patch-banner::before { left: -16px; clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%, 36% 50%); }
+.patch-banner::after  { right: -16px; clip-path: polygon(0 10%, 100% 0, 64% 50%, 100% 100%, 0 90%); }
+
+/* Rounded gold-stitched fabric patch ("Bench Press") */
+.patch-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.8rem;
+  border-radius: 22px;
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.03) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #15214a, #0a112d);
+  border: 2px solid var(--gold);
+  outline: 1.5px dashed rgb(245 199 106 / 0.48);
+  outline-offset: -6px;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 0.5), var(--glow-gold-dyn);
+}
+
+/* NEBULA wide wordmark inside gold corner-bracket frame */
+.nebula-wordmark-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 2.2rem;
+  border: 1px solid rgb(245 199 106 / 0.45);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgb(10 16 44 / 0.72), rgb(6 10 28 / 0.72));
+}
+.nebula-wordmark-frame::before,
+.nebula-wordmark-frame::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 2px 14px no-repeat;
+}
+.nebula-wordmark {
+  font-family: var(--font-carved);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--thread);
+  -webkit-text-stroke: 2px var(--stitch);
+  paint-order: stroke fill;
+  text-shadow: 0 0 calc(22px * var(--glow-strength)) rgb(59 91 219 / 0.72);
+  margin: 0;
+}
+
+/* ---------- SVG Neon Line Icons ---------- */
+.nebula-svg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--icon-color, var(--cyan));
+  transition: transform 0.22s ease;
+}
+.nebula-svg-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.nebula-svg-icon[data-color="cyan"]    { --icon-color: var(--cyan); }
+.nebula-svg-icon[data-color="violet"]  { --icon-color: var(--violet-hi); }
+.nebula-svg-icon[data-color="emerald"] { --icon-color: var(--emerald); }
+.nebula-svg-icon[data-color="gold"]    { --icon-color: var(--gold); }
+.nebula-svg-icon[data-color="fried"]   { --icon-color: var(--status-fried); }
+.nebula-svg-icon[data-color="worked"]  { --icon-color: var(--status-worked); }
+.nebula-svg-icon[data-color="dusk"]    { --icon-color: var(--dusk-coral); }
+
+/* ---------- Gold-Hairline Glass & HUD Cards ---------- */
+.nebula-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.4rem;
+  background-image: var(--surface-glass);
+  background-color: rgb(10 15 44 / 0.84);
+  border: 1px solid var(--border-gold);
+  box-shadow:
+    var(--glow-violet-dyn),
+    inset 0 0 0 1px rgb(94 231 255 / 0.14),
+    inset 0 0 32px rgb(94 231 255 / 0.08);
+}
+.nebula-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: calc(var(--radius-card) - 4px);
+  border: 1px solid rgb(245 199 106 / 0.22);
+  pointer-events: none;
+}
+.nebula-card.alt {
+  background-image: linear-gradient(160deg, rgb(28 18 72 / 0.78), rgb(8 12 36 / 0.88));
+}
+
+/* Chamfered / Notched HUD Card (Workout, Body Map, Check-in, Measure, How-to) */
+.nebula-hud-card {
+  --card-accent: var(--cyan);
+  position: relative;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgb(12 18 48 / 0.88), rgb(6 10 28 / 0.92));
+  border: 1px solid color-mix(in srgb, var(--gold) 68%, var(--card-accent));
+  box-shadow:
+    0 0 calc(20px * var(--glow-strength)) color-mix(in srgb, var(--card-accent) 32%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--card-accent) 10%, transparent);
+}
+.nebula-hud-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 13px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--card-accent), var(--card-accent)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--card-accent), var(--card-accent)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--card-accent), var(--card-accent)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--card-accent), var(--card-accent)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 2px 14px no-repeat;
+}
+.nebula-hud-card.is-fried  { --card-accent: var(--status-fried); border-color: rgb(255 77 77 / 0.72); }
+.nebula-hud-card.is-worked { --card-accent: var(--status-worked); border-color: rgb(255 185 56 / 0.72); }
+.nebula-hud-card.is-fresh  { --card-accent: var(--status-fresh); }
+.nebula-hud-card.is-emerald { --card-accent: var(--emerald); }
+.nebula-hud-card.is-violet { --card-accent: var(--violet-hi); }
+
+/* Rooftop Dusk Frosted Recovery Card */
+.nebula-dusk-card {
+  position: relative;
+  padding: 1.35rem 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgb(139 92 246 / 0.24), rgb(255 126 95 / 0.16) 65%, rgb(15 18 42 / 0.65));
+  border: 1.5px solid rgb(245 199 106 / 0.65);
+  box-shadow:
+    0 0 calc(26px * var(--glow-strength)) rgb(196 161 255 / 0.34),
+    inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.nebula-dusk-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  pointer-events: none;
+}
+
+/* ---------- Stat Tiles & Tilted Reward Cards ---------- */
+.nebula-stat-tile {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgb(14 22 58 / 0.88), rgb(7 11 32 / 0.94));
+  border: 1.5px solid var(--border-gold);
+  box-shadow: var(--glow-violet-dyn), inset 0 0 24px rgb(94 231 255 / 0.08);
+}
+.nebula-stat-tile::before {
+  content: "✦";
+  position: absolute;
+  top: 0.45rem;
+  right: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--gold);
+  text-shadow: var(--glow-gold-dyn);
+}
+.nebula-stat-tile::after {
+  content: "✦";
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.65rem;
+  font-size: 0.65rem;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan-dyn);
+}
+.nebula-stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.nebula-stat-num {
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan-dyn);
+  font-variant-numeric: tabular-nums;
+}
+.nebula-stat-num .unit {
+  font-size: 0.56em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+  margin-left: 0.2em;
+}
+.nebula-stat-tile.tone-emerald .nebula-stat-num { color: var(--emerald); text-shadow: var(--glow-emerald-dyn); }
+.nebula-stat-tile.tone-violet  .nebula-stat-num { color: var(--violet-hi); text-shadow: var(--glow-violet-dyn); }
+.nebula-stat-tile.tone-gold    .nebula-stat-num { color: var(--gold); text-shadow: var(--glow-gold-dyn); }
+
+.nebula-reward-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.05rem;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgb(16 24 62 / 0.86), rgb(9 13 36 / 0.92));
+  border: 1.5px solid var(--border-gold);
+  box-shadow: var(--glow-gold-dyn), 0 8px 24px rgb(0 0 0 / 0.45);
+  transform: rotate(var(--tilt, -3deg));
+  transition: transform 0.25s ease;
+}
+.nebula-reward-tile:hover { transform: rotate(0deg) translateY(-2px); }
+.nebula-reward-tile strong {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--thread);
+  line-height: 1.1;
+}
+.nebula-reward-tile small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------- Buttons & Chips ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.75rem 1.55rem;
+  color: var(--thread);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  background-color: #0b6e7d;
+  background-image: linear-gradient(135deg, rgb(10 116 132 / 0.92), rgb(18 118 96 / 0.88));
+  box-shadow: var(--glow-cyan-dyn), inset 0 0 18px rgb(77 240 176 / 0.25);
+}
+.btn-secondary {
+  background-color: #5c35b8;
+  background-image: linear-gradient(135deg, rgb(109 62 216 / 0.88), rgb(78 44 178 / 0.84));
+  box-shadow: var(--glow-violet-dyn), inset 0 0 18px rgb(196 161 255 / 0.22);
+}
+.btn-drop {
+  background-color: #0c7082;
+  background-image: linear-gradient(135deg, rgb(12 114 132 / 0.88), rgb(20 40 86 / 0.9) 55%, rgb(18 116 96 / 0.86));
+  border-color: var(--cyan);
+  box-shadow: 0 0 calc(26px * var(--glow-strength)) rgb(94 231 255 / 0.5), inset 0 0 20px rgb(94 231 255 / 0.22);
+}
+.btn-ghost {
+  background: rgb(11 16 48 / 0.65);
+  border-color: rgb(245 199 106 / 0.55);
+}
+.btn-stone {
+  font-family: var(--font-stone);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nebula-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--thread);
+  background: rgb(12 18 52 / 0.86);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 0 calc(12px * var(--glow-strength)) rgb(139 92 246 / 0.28);
+  text-decoration: none;
+}
+.nebula-chip.chip-cyan    { color: #bdf6ff; border-color: rgb(94 231 255 / 0.7); box-shadow: 0 0 calc(12px * var(--glow-strength)) rgb(94 231 255 / 0.34); }
+.nebula-chip.chip-violet  { color: #e2d0ff; border-color: rgb(196 161 255 / 0.7); box-shadow: 0 0 calc(12px * var(--glow-strength)) rgb(139 92 246 / 0.38); }
+.nebula-chip.chip-emerald { color: #b8fce0; border-color: rgb(77 240 176 / 0.7); box-shadow: 0 0 calc(12px * var(--glow-strength)) rgb(77 240 176 / 0.34); }
+.nebula-chip.chip-gold    { color: #ffe5a8; border-color: var(--gold); box-shadow: 0 0 calc(12px * var(--glow-strength)) rgb(245 199 106 / 0.38); }
+.nebula-chip.chip-fried   { color: #ffc2c2; border-color: rgb(255 77 77 / 0.75); box-shadow: 0 0 calc(14px * var(--glow-strength)) rgb(255 77 77 / 0.4); }
+
+/* ---------- Row List ("Check this" / Pile Confirm) ---------- */
+.nebula-row-list {
+  display: grid;
+  border-radius: 14px;
+  border: 1px solid rgb(245 199 106 / 0.42);
+  background: rgb(8 13 38 / 0.72);
+  overflow: hidden;
+}
+.nebula-row-item {
+  display: grid;
+  grid-template-columns: auto 1.4fr auto 42px auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  font-family: var(--font-sans);
+  border-bottom: 1px solid rgb(245 199 106 / 0.25);
+}
+.nebula-row-item:last-child { border-bottom: 0; }
+.nebula-row-name   { font-weight: 700; font-size: 1rem; color: var(--thread); }
+.nebula-row-detail { font-weight: 600; color: #dbe7ff; font-variant-numeric: tabular-nums; }
+.nebula-row-dash   { height: 1px; background: rgb(159 176 216 / 0.35); }
+.nebula-row-val    { font-weight: 700; color: var(--thread); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Week Cards ("Your path" 4-col & "Deload week" 7-col) ---------- */
+.week-grid-path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.week-grid-deload {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 900px) {
+  .week-grid-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .week-grid-deload { grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); }
+}
+.week-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 144px;
+  padding: 0.95rem 0.75rem;
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgb(19 29 74 / 0.78), rgb(9 14 40 / 0.86));
+  border: 1.5px solid var(--border-gold);
+  box-shadow: var(--glow-violet-dyn), inset 0 0 20px rgb(94 231 255 / 0.08);
+  text-align: center;
+  cursor: pointer;
+  color: var(--thread);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.week-card:hover,
+.week-card.is-active {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: var(--glow-cyan-dyn), inset 0 0 24px rgb(94 231 255 / 0.16);
+}
+.week-card.is-ghost {
+  background: rgb(11 16 48 / 0.72);
+  border-style: dashed;
+  border-color: rgb(245 199 106 / 0.45);
+  box-shadow: none;
+  cursor: default;
+}
+.week-card.is-ghost .week-day { color: #d8b86a; }
+.week-card.is-ghost .week-label { color: #aebde0; }
+.week-day {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.week-label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--thread);
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+@media (max-width: 640px) { .gear-grid { grid-template-columns: 1fr; } }
+.gear-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgb(16 24 64 / 0.8), rgb(8 12 36 / 0.88));
+  border: 1.5px solid var(--border-gold);
+  box-shadow: var(--glow-violet-dyn);
+  color: var(--thread);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.gear-card.is-selected {
+  border-color: var(--emerald);
+  box-shadow: var(--glow-emerald-dyn);
+}
+
+/* ---------- Strength Projection Chart & Ring Gauges ---------- */
+.nebula-chart-wrap {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.35rem 1.5rem 1.15rem;
+  background: linear-gradient(165deg, rgb(12 20 56 / 0.84), rgb(6 11 32 / 0.92));
+  border: 1.5px solid var(--border-gold);
+  box-shadow: var(--glow-cyan-dyn), inset 0 0 36px rgb(94 231 255 / 0.08);
+}
+.nebula-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.nebula-chart-caption {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--cyan);
+  margin: 0.5rem 0 0;
+  opacity: 0.9;
+}
+
+.nebula-ring-gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--gauge-size, 148px);
+  height: var(--gauge-size, 148px);
+}
+.nebula-ring-gauge svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.nebula-ring-gauge .gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-sans);
+}
+.nebula-ring-gauge .gauge-val {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 1;
+  text-shadow: var(--glow-cyan-dyn);
+  font-variant-numeric: tabular-nums;
+}
+.nebula-ring-gauge .gauge-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.nebula-mini-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem;
+  height: 92px;
+  padding: 0.5rem 0.25rem 0.25rem;
+  border-bottom: 1px solid rgb(94 231 255 / 0.35);
+}
+.nebula-mini-bars i {
+  flex: 1;
+  display: block;
+  border-radius: 4px 4px 1px 1px;
+  background: linear-gradient(180deg, var(--emerald), var(--cyan) 55%, rgb(20 184 196 / 0.35));
+  box-shadow: 0 0 calc(12px * var(--glow-strength)) rgb(94 231 255 / 0.45);
+  transition: height 0.35s ease;
+}
+
+/* ---------- Nebula Coach Chat Bubbles & Reply Bar ---------- */
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.chat-bubble {
+  max-width: 82%;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--thread);
+  border: 1.5px solid var(--border-gold);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.chat-bubble-user {
+  align-self: flex-end;
+  background: linear-gradient(145deg, rgb(20 148 176 / 0.36), rgb(11 26 62 / 0.82));
+  border-color: color-mix(in srgb, var(--cyan) 62%, var(--gold));
+  box-shadow: var(--glow-cyan-dyn), inset 0 0 22px rgb(94 231 255 / 0.16);
+}
+.chat-bubble-coach {
+  align-self: flex-start;
+  background: linear-gradient(145deg, rgb(124 72 228 / 0.38), rgb(18 16 54 / 0.84));
+  border-color: color-mix(in srgb, var(--violet-hi) 62%, var(--gold));
+  box-shadow: var(--glow-violet-dyn), inset 0 0 22px rgb(196 161 255 / 0.16);
+}
+.chat-typing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: rgb(11 16 48 / 0.72);
+  border: 1px solid rgb(245 199 106 / 0.55);
+  font-size: 0.85rem;
+  color: #bdeeff;
+}
+.chat-typing-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.chat-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan-dyn);
+  animation: nebulaPulseDot 1.2s infinite ease-in-out;
+}
+.chat-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes nebulaPulseDot {
+  0%, 80%, 100% { opacity: 0.35; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.15); }
+}
+
+.chat-reply-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.55rem 0.45rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(14 20 56 / 0.82), rgb(8 12 36 / 0.9));
+  border: 1.5px solid var(--border-gold);
+  box-shadow: var(--glow-cyan-dyn), inset 0 0 18px rgb(94 231 255 / 0.1);
+}
+.chat-reply-bar input {
+  flex: 1;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none;
+  color: var(--thread);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  min-width: 0;
+}
+.chat-reply-bar button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgb(94 231 255 / 0.65);
+  background: linear-gradient(135deg, rgb(20 184 196 / 0.45), rgb(139 92 246 / 0.45));
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ---------- Signature Glowing Heart Divider ---------- */
+.nebula-heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.nebula-heart-divider::before,
+.nebula-heart-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 240px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), transparent);
+  opacity: 0.65;
+}
+
+/* ---------- Live Theme Customizer Drawer ---------- */
+.nebula-theme-fab {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, rgb(16 24 64 / 0.94), rgb(38 22 86 / 0.92));
+  color: var(--thread);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: var(--glow-violet-dyn), 0 8px 24px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+}
+.nebula-theme-fab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.nebula-theme-drawer {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 4.5rem;
+  z-index: 951;
+  width: min(350px, calc(100vw - 2rem));
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 1.15rem 1.2rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgb(12 18 52 / 0.96), rgb(6 10 30 / 0.98));
+  border: 1.5px solid var(--gold);
+  box-shadow: var(--glow-violet-dyn), 0 18px 50px rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(20px);
+  font-family: var(--font-sans);
+}
+.nebula-theme-drawer[hidden] { display: none; }
+.theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.65rem 0;
+  font-size: 0.85rem;
+}
+.theme-row label { color: #dbe7ff; font-weight: 600; }
+.theme-row input[type="color"] {
+  width: 38px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--gold);
+  background: var(--navy);
+  cursor: pointer;
+}
+.theme-row input[type="range"] { flex: 1; max-width: 155px; accent-color: var(--cyan); }
+.theme-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+  margin: 0.7rem 0;
+}
+.theme-preset-btn {
+  padding: 0.42rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgb(245 199 106 / 0.45);
+  background: rgb(15 22 60 / 0.75);
+  color: var(--thread);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theme-preset-btn:hover { border-color: var(--cyan); }
+.chat-reply-bar:focus-within { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.chat-reply-bar button:focus-visible,
+.theme-preset-btn:focus-visible,
+.theme-row input:focus-visible,
+.theme-row select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+/* Suppress repeated backdrop-filter layers on cards/tiles that already paint opaque nebula surface textures for 60fps scroll */
+.nebula-card, .tile.nebula-card {
+  background-attachment: scroll;
+}
+.tile.nebula-card,
+:is(.nebula-card, .glass-card, .nebula-hud-card) :is(.nebula-card, .glass-card, .nebula-hud-card, .nebula-chip, .nebula-stat-tile, .chat-bubble) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+

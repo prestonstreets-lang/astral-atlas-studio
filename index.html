@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
+<title>Alter Ego Studio — Astral Atlas</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="cases.css"><link rel="stylesheet" href="transition.css">
+<script defer src="catalog.js"></script><script defer src="visitor-store.js"></script>
+<script defer src="transition.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#studio-content">Skip to studio</a>
+<header class="site-header">
+  <a href="#" class="brand"><span class="brand-light"></span>Astral Atlas <span class="brand-slash">/</span> <strong>Alter Ego</strong></a>
+  <button id="studio-menu" class="studio-menu" type="button" aria-expanded="false" aria-controls="studio-nav">Menu <span aria-hidden="true">☰</span></button>
+  <nav id="studio-nav" aria-label="Main"><a href="#missions">Mission tunnel</a><a class="work-nav" href="#directory">Projects</a></nav>
+</header>
+<main id="studio-content" tabindex="-1">
+<div id="home">
+  <section class="origin-track" id="origin" aria-label="Astral identity study">
+    <div class="origin-stage" data-state="base">
+      <canvas class="contours" aria-hidden="true"></canvas>
+      <div class="hero-portrait" aria-hidden="true"><img id="origin-base" src="art/coder-portrait.webp" alt=""><div class="shift-portrait"><img id="origin-shift" src="art/goku-portrait.webp" alt=""></div><div class="scanline"></div></div>
+      <div class="frame-corners" aria-hidden="true"></div>
+      <div class="frame-file technical"><i></i><span id="frame-name">Identity / Astral Atlas</span></div>
+      <label class="frame-readout technical">Suit pair <select id="suit-pair"><option value="overdrive">Penguin Overdrive</option><option value="armor">Armor study</option></select></label>
+      <h1 class="hero-type" aria-label="Astral Atlas to Alter Ego"><span class="title-outline base-word" aria-hidden="true">Astral</span><span class="title-solid base-word" aria-hidden="true">Atlas</span><span class="title-outline shift-word" aria-hidden="true">Alter</span><span class="title-solid shift-word" aria-hidden="true">Ego</span></h1>
+      <div class="hero-context"><p>An interactive studio for learning, design, and creative work.</p><a href="#directory">Browse projects <span aria-hidden="true">↘</span></a></div>
+      <button id="suit-button" class="suit-button technical" type="button">Scroll to transform <span aria-hidden="true">↓</span></button>
+      <div class="suit-meter"><div><span>Suit integrity</span><output id="suit-percent">000%</output></div><div class="meter-track"><i></i></div><div><span>Identity</span><span id="suit-state">Origin</span></div></div>
+    </div>
+  </section>
+  <section id="missions" class="missions-track" aria-labelledby="missions-label"><div class="mission-frame">
+    <div class="tunnel-heading"><p class="technical eyebrow">Selected work</p><h2 id="missions-label">Mission tunnel<span>.</span></h2></div>
+    <div class="mission-visual"><canvas class="tunnel-horizon" aria-hidden="true"></canvas><div id="mission-pictures"></div></div>
+    <div class="mission-copy">
+    <p id="mission-counter" class="technical"></p><h3 id="mission-name"></h3><p id="mission-summary"></p><a class="primary-action" id="mission-open" href="#directory">Open studio ↗</a> <a class="mission-new" id="mission-new" href="#directory" target="_blank" rel="noopener">New tab ↗</a>
+    <div class="tunnel-controls"><button id="previous-mission" aria-label="Previous mission">←</button><input id="tunnel-range" type="range" step="1" min="0" max="0" value="0" aria-label="Select mission"><button id="next-mission" aria-label="Next mission">→</button></div></div>
+  </div></section>
+  <section id="directory" class="directory content-width" tabindex="-1" aria-labelledby="directory-title">
+    <div class="directory-top"><div><p class="technical eyebrow">Project archive</p><h2 id="directory-title">Mission files<span>.</span></h2></div></div>
+    <div class="directory-tools"><div class="filter-row" aria-label="Filter project status" id="status-filters"></div><label class="search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search projects</span><input type="search" id="find-project" placeholder="Find a project"></label></div>
+    <p class="technical results-count" id="project-count" aria-live="polite"></p><div id="file-rows"></div>
+  </section>
+</div>
+<section id="project-view" hidden></section>
+<p role="alert" class="status-strip" id="storage-feedback" hidden></p>
+</main>
+<footer><span>Astral Atlas · Alter Ego Studio</span><span>Workspace changes stay in your browser.</span></footer>
+<noscript>Enable JavaScript to open the project studios.</noscript>
+</body></html>

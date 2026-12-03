@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtlasMotion 3D &amp; 8 Scrolling Design Patterns — Interactive Lab</title>
+  
+  <link rel="stylesheet" href="./routines/atlas-motion-routine.css" />
+  <link rel="stylesheet" href="./routines/scroll-8-patterns-routine.css" />
+  <style>
+    :root {
+      --bg: #111214;
+      --panel: rgba(24, 25, 29, 0.9);
+      --panel-2: #1d1f24;
+      --ink: #f4f1ea;
+      --muted: rgba(244, 241, 234, 0.66);
+      --rule: rgba(244, 241, 234, 0.14);
+      --cyan: #31a8ff;
+      --amber: #e9a23b;
+      --orange: #ff5a1f;
+      --green: #4df0b0;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .asp-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: 60px;
+      padding: 10px 22px;
+      background: rgba(17, 18, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .asp-brand {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .asp-brand-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      display: inline-block;
+    }
+
+    .asp-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .asp-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .asp-btn:hover,
+    .asp-btn.is-selected {
+      border-color: var(--ink);
+      background: rgba(244, 241, 234, 0.12);
+    }
+
+    .asp-btn.warm {
+      background: var(--ink);
+      color: #111214;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .asp-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 34px 24px 96px;
+    }
+
+    .asp-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .asp-hero {
+      padding: 28px 0 38px;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .asp-title {
+      font-size: clamp(34px, 5vw, 62px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.03;
+      margin: 10px 0 14px;
+    }
+
+    .asp-sub {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .asp-section-head {
+      margin: 54px 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .asp-section-head h2 {
+      margin: 4px 0 0;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Exploded 3D Wireframe Stage (AM-05 / AM-06) */
+    .asp-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .asp-three-wrap {
+      position: relative;
+      min-height: 360px;
+      background: radial-gradient(circle at 50% 45%, #1d222b 0%, #0d0e11 78%);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+
+    #atlasThreeCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+    }
+
+    .asp-three-hud {
+      position: absolute;
+      inset: 14px 16px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .asp-three-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .asp-three-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+      background: rgba(12, 13, 16, 0.78);
+      border: 1px solid var(--rule);
+      padding: 8px 12px;
+    }
+
+    .asp-steps-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .asp-step-card {
+      padding: 14px 16px;
+      border: 1px solid var(--rule);
+      background: rgba(24, 25, 29, 0.72);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .asp-step-card.is-active {
+      border-color: var(--cyan);
+      background: rgba(49, 168, 255, 0.09);
+    }
+
+    .asp-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    /* AM-08 Gallery */
+    .asp-gallery-box {
+      margin-top: 22px;
+      border: 1px solid var(--rule);
+      background: var(--panel);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    #amGalleryCanvas {
+      width: 100%;
+      height: 220px;
+      background: #0b0c0f;
+      border: 1px solid var(--rule);
+      display: block;
+    }
+
+    .asp-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .am-gallery-thumb {
+      padding: 14px 8px;
+      border: 1px solid var(--rule);
+      background: #14161a;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* 8 Patterns Decision & Grid */
+    .asp-matrix-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .asp-advice-box {
+      border: 1px solid rgba(49, 168, 255, 0.35);
+      background: rgba(49, 168, 255, 0.08);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .asp-patterns-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .asp-pattern-card {
+      border: 1px solid var(--rule);
+      background: var(--panel);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .asp-pattern-card h3 {
+      margin: 2px 0 4px;
+      font-size: 18px;
+    }
+
+    .asp-mini-stage {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0b0c0f;
+      height: 175px;
+      position: relative;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .asp-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #b9c5d9;
+      background: #090a0d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 11px;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .asp-rule-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      border: 1px solid rgba(77, 240, 176, 0.35);
+      color: var(--green);
+      margin-right: 6px;
+    }
+
+    .asp-warn-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      border: 1px solid rgba(255, 90, 31, 0.45);
+      color: #ff916b;
+    }
+
+    @media (max-width: 920px) {
+      .asp-hero,
+      .asp-stage-grid,
+      .asp-cards-3,
+      .asp-gallery-box,
+      .asp-patterns-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="background-grid" class="am-grid-canvas" aria-hidden="true"></canvas>
+
+  <header class="asp-header">
+    <div class="asp-brand">
+      <span class="asp-brand-dot"></span>
+      <span>ATLASMOTION + 8 SCROLL PATTERNS LAB</span>
+    </div>
+    <nav class="asp-nav" aria-label="Primary destinations">
+      
+      
+      
+      <a class="asp-btn is-flipper" href="#part-atlas">ATLASMOTION 3D</a>
+      <a class="asp-btn is-flipper" href="#part-8patterns">8 SCROLL PATTERNS</a>
+      <a class="asp-btn warm is-flipper" href="#part-skills">SKILLS &amp; ROUTINES</a>
+    </nav>
+  </header>
+
+  <main class="asp-shell">
+    <!-- Hero (AM-02, AM-03) -->
+    <section class="asp-hero" id="top">
+      <div>
+        <div class="asp-kicker">ARCHITECTURAL MOTION STUDY + LOVABLE 8 PATTERNS (2026)</div>
+        <h1 class="asp-title" id="aspHeroHeadline" data-am-chars>
+          Scroll-driven spatial systems engineered for clarity.
+        </h1>
+        <p class="asp-sub">
+          Live reference playground pairing the 3D WebGL + architectural grid choreography from
+          <strong>atlasmotion.com</strong> (`AM-01`..`AM-08`) with the <strong>8 Scrolling Design Patterns &amp; When to Use Each</strong> framework, ready to reuse via your newly installed global skills and routines.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+          <button type="button" class="asp-btn warm" id="btnReplayChars">REPLAY ARIA-SAFE CHARS (AM-03)</button>
+          
+        </div>
+      </div>
+
+      <aside class="am-anchor-card">
+        <div class="asp-kicker" style="color:var(--cyan);">INSTALLED SKILLS</div>
+        <div style="font-family:var(--mono); font-size:12px; margin:8px 0 4px;">1. atlas-motion-scroll-world</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Three.js viewport stage + `#background-grid` + `.is-flipper` + `.am-char` + `01..04` wireframe exploded assembly + corner-node cards.</div>
+        <div style="font-family:var(--mono); font-size:12px; margin:8px 0 4px;">2. scroll-design-8-patterns</div>
+        <div style="font-size:12px; color:var(--muted);">Pattern selector matrix + CSS/JS helper kit (`--app-vh`, passive listeners, `position: fixed`, `Load More`, WCAG 400%-zoom collapse).</div>
+      </aside>
+    </section>
+
+    <!-- PART I: ATLASMOTION ARCHITECTURE -->
+    <section id="part-atlas">
+      <div class="asp-section-head">
+        <div>
+          <div class="asp-kicker">PART I // ATLASMOTION.COM STRUCTURED CHOREOGRAPHY</div>
+          <h2>Wireframe Exploded Rotor Stage &amp; Editorial HUD (`AM-01` .. `AM-08`)</h2>
+        </div>
+        <div style="font-family:var(--mono); font-size:11px; color:var(--muted);">
+          STEP COUNTER: <strong id="amStepCounter" style="color:var(--ink);">01 / 04</strong>
+        </div>
+      </div>
+
+      <div class="asp-stage-grid">
+        <div class="asp-three-wrap">
+          <canvas id="atlasThreeCanvas"></canvas>
+          <div class="asp-three-hud">
+            <div class="asp-three-top">
+              <span>THREE.JS WIREFRAME ASSEMBLY // STAGE <span id="amStageCode">01-INTEGRATE</span></span>
+              <span>AM-05 + AM-06</span>
+            </div>
+            <div class="asp-three-bottom">
+              <div class="am-step-dots" id="amStepDots" role="group" aria-label="Assembly stages">
+                <button type="button" class="am-step-dot is-active" data-step="0" aria-label="Stage 01 Integrate"></button>
+                <button type="button" class="am-step-dot" data-step="1" aria-label="Stage 02 Evaluate"></button>
+                <button type="button" class="am-step-dot" data-step="2" aria-label="Stage 03 Manufacture"></button>
+                <button type="button" class="am-step-dot" data-step="3" aria-label="Stage 04 Innovate"></button>
+              </div>
+              <label style="font-family:var(--mono); font-size:11px; color:var(--muted); display:flex; align-items:center; gap:8px;">
+                SCRUB
+                <input id="amExplodeSlider" type="range" min="0" max="100" value="15" style="width:140px; accent-color:#31a8ff;" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="asp-steps-panel" id="amStepsList">
+          <div class="asp-step-card is-active" data-step="0">
+            <div class="asp-kicker">01 — INTEGRATE (CAMERA LOCK-ON)</div>
+            <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Align mission requirements to spatial 3D components while camera settles from landscape flight onto the central actuator hub.</p>
+          </div>
+          <div class="asp-step-card" data-step="1">
+            <div class="asp-kicker">02 — EVALUATE (WIREFRAME SEPARATION)</div>
+            <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Radial housing rings expand smoothly along the Z-axis so internal stators, coils, and bearings can be audited individually.</p>
+          </div>
+          <div class="asp-step-card" data-step="2">
+            <div class="asp-kicker">03 — MANUFACTURE (PINNED SPEC SCRUB)</div>
+            <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Sticky `#jdm`-style pin holds viewport position steady while continuous scroll advances parts and updates inline telemetry.</p>
+          </div>
+          <div class="asp-step-card" data-step="3">
+            <div class="asp-kicker">04 — INNOVATE (SYSTEM RE-ASSEMBLY)</div>
+            <p style="margin:6px 0 0; font-size:13px; color:var(--muted);">Final detent pivots the camera angle overhead and primes the transition into manifesto &amp; ecosystem specification cards.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AM-07: Corner Anchor Cards -->
+      <div class="asp-cards-3" data-scroll-reveal>
+        <article class="am-anchor-card">
+          <div class="asp-kicker">AM-01 + AM-07 // ARCHITECTURE</div>
+          <h3 style="margin:6px 0;">Dual-Canvas Fixed Grid</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Locks 3D WebGL (`z:0`) and architectural `#background-grid` (`z:1`) while letting semantic `#ui` copy drive progress cleanly.</p>
+        </article>
+        <article class="am-anchor-card">
+          <div class="asp-kicker">AM-02 + AM-03 // TYPOGRAPHY</div>
+          <h3 style="margin:6px 0;">Flipper CTAs &amp; Safe Chars</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Duplicates button text inside `overflow: clip` for vertical hover rolls and preserves parent `aria-label` across split characters.</p>
+        </article>
+        <article class="am-anchor-card">
+          <div class="asp-kicker">AM-08 // DYNAMIC MOUNT</div>
+          <h3 style="margin:6px 0;">Threshold Mounting &amp; Plates</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Mounts dense card grids near viewport entry and swaps gallery frames cleanly without page reloads or layout jitter.</p>
+        </article>
+      </div>
+
+      <!-- AM-08: Interactive 6-Plate Gallery Switcher -->
+      <div class="asp-gallery-box">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="asp-kicker" id="amGalleryTitle">AM-08 // PLATE 01 — STATOR WINDING TOPOLOGY</span>
+            <span style="font-family:var(--mono); font-size:11px; color:var(--muted);">CLICK THUMBNAIL TO SWAP TEXTURE</span>
+          </div>
+          <canvas id="amGalleryCanvas" width="680" height="220"></canvas>
+        </div>
+        <div>
+          <div class="asp-thumbs" id="amGalleryThumbs">
+            <button type="button" class="am-gallery-thumb is-active" data-plate="0">01<br/>STATOR</button>
+            <button type="button" class="am-gallery-thumb" data-plate="1">02<br/>ROTOR</button>
+            <button type="button" class="am-gallery-thumb" data-plate="2">03<br/>FIELD</button>
+            <button type="button" class="am-gallery-thumb" data-plate="3">04<br/>THERMAL</button>
+            <button type="button" class="am-gallery-thumb" data-plate="4">05<br/>VECTOR</button>
+            <button type="button" class="am-gallery-thumb" data-plate="5">06<br/>SCALE</button>
+          </div>
+          <p id="amGalleryDesc" style="margin:12px 0 0; font-size:12px; color:var(--muted);">
+            Procedural blueprint plate simulating high-resolution WebGL gallery switching with `.is-active` thumbnail sync.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART II: LOVABLE 8 SCROLLING DESIGN PATTERNS -->
+    <section id="part-8patterns">
+      <div class="asp-section-head">
+        <div>
+          <div class="asp-kicker">PART II // LOVABLE GUIDE (2026) — WHEN TO USE EACH</div>
+          <h2>Scrolling Designs: 8 Interactive Patterns</h2>
+        </div>
+        <button type="button" class="asp-btn" id="btnReplayReveals">↻ REPLAY PATTERN 7 REVEALS</button>
+      </div>
+
+      <!-- Decision Matrix Selector -->
+      <div class="asp-matrix-bar" role="group" aria-label="Goal selector">
+        <button type="button" class="asp-btn is-selected" data-goal="discovery">GOAL: SOCIAL / DISCOVERY FEED</button>
+        <button type="button" class="asp-btn" data-goal="search">GOAL: E-COMMERCE / COMPARISON</button>
+        <button type="button" class="asp-btn" data-goal="story">GOAL: STORYTELLING CAMPAIGN</button>
+        <button type="button" class="asp-btn" data-goal="tour">GOAL: PRODUCT TOUR / SLIDE DECK</button>
+        <button type="button" class="asp-btn" data-goal="portfolio">GOAL: SPATIAL PORTFOLIO</button>
+      </div>
+
+      <div class="asp-advice-box" id="s8AdviceBox">
+        <div>
+          <div class="asp-kicker" style="color:var(--cyan);" id="s8AdviceTitle">RECOMMENDED: PATTERN 2 (INFINITE SCROLL)</div>
+          <div id="s8AdviceBody" style="font-size:13px; margin-top:4px;">Best for homogeneous streams where discovery beats item-by-item comparison. Add an accessible "Load More" option if screen-reader focus or bookmarking matters.</div>
+        </div>
+        <span class="asp-warn-pill" id="s8AdviceWarn">AVOID ON: E-COMMERCE SEARCH &amp; FOOTER ACCESS</span>
+      </div>
+
+      <div class="asp-patterns-grid">
+        <!-- Pattern 1: Parallax -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="asp-kicker">PATTERN 01 // PARALLAX SCROLLING</span>
+            <span class="asp-rule-pill">TRANSFORM ONLY</span>
+          </div>
+          <h3>Multi-Layered Depth</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Prefer CSS 3D / compositor transforms over heavy JS scroll repaints. Use for desktop campaigns; pair with `prefers-reduced-motion`.</p>
+          <div class="asp-mini-stage s8-snap-proximity" id="demoP1Box" style="overflow-y:auto;">
+            <div style="height:340px; position:relative;">
+              <div id="demoP1Bg" style="position:absolute; inset:10px; border:1px dashed rgba(49,168,255,0.45); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; color:var(--cyan);">BACKGROUND LAYER (0.35x SPEED)</div>
+              <div style="position:relative; margin:48px 18px; padding:12px; background:#191b22; border:1px solid var(--rule); font-size:12px;">Scroll inside this frame to feel multi-layer transform separation without layout repaint.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pattern 2: Infinite vs Load More -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="asp-kicker">PATTERN 02 // INFINITE SCROLL VS LOAD MORE</span>
+            <button type="button" class="asp-btn" id="btnToggleP2Mode">MODE: LOAD MORE (BAYMARD)</button>
+          </div>
+          <h3>Continuous Discovery vs User Control</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Use Infinite Scroll for homogeneous feeds; use `"Load More"` when users compare items, bookmark, or reach the footer.</p>
+          <div class="asp-mini-stage" id="demoP2List" style="overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+            <div style="padding:6px 8px; background:#181a20; border:1px solid var(--rule); font-size:12px;">Record #01 — Wealth Trajectory Node</div>
+            <div style="padding:6px 8px; background:#181a20; border:1px solid var(--rule); font-size:12px;">Record #02 — Knowledge Blueprint Card</div>
+            <div style="padding:6px 8px; background:#181a20; border:1px solid var(--rule); font-size:12px;">Record #03 — Creator Studio Reel</div>
+            <div id="demoP2Extra"></div>
+            <button type="button" class="asp-btn warm" id="btnP2LoadMore" style="align-self:flex-start;">+ LOAD MORE (ARIA-LIVE SAFE)</button>
+            <div id="demoP2Status" aria-live="polite" style="font-family:var(--mono); font-size:11px; color:var(--green);">Showing 3 items · Footer reachable</div>
+          </div>
+        </article>
+
+        <!-- Pattern 3: Horizontal Scrolling -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="asp-kicker">PATTERN 03 // HORIZONTAL SCROLLING</span>
+            <span class="asp-rule-pill">X MANDATORY SNAP</span>
+          </div>
+          <h3>Gallery-Style Navigation</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">For desktop portfolios &amp; galleries (`scroll-snap-type: x mandatory`). Must provide skip link + keyboard arrow navigation.</p>
+          <div class="asp-mini-stage" style="height:auto;">
+            <a href="#p3After" class="s8-skip-link">SKIP HORIZONTAL GALLERY</a>
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <button type="button" class="asp-btn" id="p3Prev">← PREV</button>
+              <button type="button" class="asp-btn" id="p3Next">NEXT →</button>
+            </div>
+            <div class="s8-horizontal-track" id="p3Track" data-scroll-horizontal>
+              <div style="width:170px; padding:14px; background:#16181d; border:1px solid var(--cyan); font-size:12px;">CARD 01 // PORTFOLIO</div>
+              <div style="width:170px; padding:14px; background:#16181d; border:1px solid var(--amber); font-size:12px;">CARD 02 // TIMELINE</div>
+              <div style="width:170px; padding:14px; background:#16181d; border:1px solid var(--orange); font-size:12px;">CARD 03 // GALLERY</div>
+              <div style="width:170px; padding:14px; background:#16181d; border:1px solid var(--green); font-size:12px;">CARD 04 // SHOWCASE</div>
+            </div>
+            <div id="p3After" tabindex="-1"></div>
+          </div>
+        </article>
+
+        <!-- Pattern 4: Scrollytelling -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="asp-kicker">PATTERN 04 // SCROLLYTELLING</span>
+            <span class="asp-rule-pill">STEP PIN + DATA</span>
+          </div>
+          <h3>Narrative-Driven Experiences</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Scroll progression unfolds story steps via GSAP ScrollTrigger or lightweight IntersectionObserver (`Scrollama` style).</p>
+          <div class="asp-mini-stage" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0;">
+            <div id="demoP4Steps" style="overflow-y:auto; padding:10px; display:flex; flex-direction:column; gap:44px; border-right:1px solid var(--rule);">
+              <div data-story="STEP 01 // BASELINE SIGNAL" style="font-size:12px;"><strong>Ch. 1:</strong> Initial metric capture on scroll entry.</div>
+              <div data-story="STEP 02 // INFLECTION +42%" style="font-size:12px;"><strong>Ch. 2:</strong> Progressive disclosure reveals growth curve.</div>
+              <div data-story="STEP 03 // CITADEL LOCK" style="font-size:12px;"><strong>Ch. 3:</strong> Final narrative callout holds cleanly.</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; text-align:center;">
+              <div class="asp-kicker">PINNED METRIC</div>
+              <div id="demoP4Readout" style="font-family:var(--mono); font-size:12px; color:var(--cyan); margin-top:6px;">STEP 01 // BASELINE SIGNAL</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pattern 5: Snap Scrolling -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="asp-kicker">PATTERN 05 // SNAP SCROLLING</span>
+            <button type="button" class="asp-btn" id="btnP5Toggle">SNAP: Y MANDATORY</button>
+          </div>
+          <h3>Controlled Section Alignment</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Zero-JS CSS snapping (`y mandatory` for decks/tours; `y proximity` when reading height varies).</p>
+          <div class="asp-mini-stage s8-snap-mandatory" id="demoP5Box" style="padding:0;">
+            <div style="height:175px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--rule); background:#14171f; font-family:var(--mono); font-size:12px;">SLIDE 01 — SNAPS TO TOP EDGE</div>
+            <div style="height:175px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--rule); background:#181622; font-family:var(--mono); font-size:12px;">SLIDE 02 — PREDICTABLE ALIGNMENT</div>
+            <div style="height:175px; display:flex; align-items:center; justify-content:center; background:#141b1a; font-family:var(--mono); font-size:12px;">SLIDE 03 — MOBILE TOUCH READY</div>
+          </div>
+        </article>
+
+        <!-- Pattern 6: Fixed Background -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="asp-kicker">PATTERN 06 // FIXED BACKGROUND</span>
+            <span class="asp-warn-pill">BAN background-attachment: fixed</span>
+          </div>
+          <h3>Content Over Static Base</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Never use `background-attachment: fixed` (breaks on iOS + janks desktop). Layer `position: fixed` or sticky base beneath scrolling content.</p>
+          <pre class="asp-code">/* SAFE PATTERN 6 (iOS + 60fps desktop) */
+.bg-base { position: fixed; inset: 0; z-index: 0; }
+.content { position: relative; z-index: 1; }
+/* BANNED: background-attachment: fixed; */</pre>
+        </article>
+
+        <!-- Pattern 7: Scroll-Triggered Animations -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="asp-kicker">PATTERN 07 // SCROLL-TRIGGERED REVEALS</span>
+            <span class="asp-rule-pill">GPU TRANSFORM + OPACITY</span>
+          </div>
+          <h3>Progressive Viewport Reveals</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Use native `IntersectionObserver` or GSAP ScrollTrigger. Animate ONLY GPU `transform` &amp; `opacity` + honor `prefers-reduced-motion`.</p>
+          <div class="asp-mini-stage" style="display:flex; gap:8px; align-items:center; justify-content:space-around;">
+            <div class="p7-tile" data-scroll-reveal style="padding:14px 10px; border:1px solid var(--cyan); font-family:var(--mono); font-size:11px;">OPACITY + Y</div>
+            <div class="p7-tile" data-scroll-reveal style="padding:14px 10px; border:1px solid var(--amber); font-family:var(--mono); font-size:11px;">GPU COMPOSITED</div>
+            <div class="p7-tile" data-scroll-reveal style="padding:14px 10px; border:1px solid var(--green); font-family:var(--mono); font-size:11px;">REDUCED-SAFE</div>
+          </div>
+        </article>
+
+        <!-- Pattern 8: Multi-Directional Grid -->
+        <article class="asp-pattern-card" data-scroll-reveal>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="asp-kicker">PATTERN 08 // MULTI-DIRECTIONAL GRID</span>
+            <button type="button" class="asp-btn" id="btnP8Wcag">WCAG 400% SAFE: 2D</button>
+          </div>
+          <h3>2D Spatial Exploration (+ 400% Fallback)</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Creative 2D exploration canvas for portfolios. WCAG 2.1 requires collapsing to single-direction scroll at 400% zoom.</p>
+          <div class="asp-mini-stage s8-multidir-viewport" id="demoP8Viewport" data-wcag-safe="true" style="overflow:auto;">
+            <div class="s8-multidir-grid" id="demoP8Grid">
+              <div style="padding:14px; background:#171a22; border:1px solid var(--rule); font-size:12px;">NODE A1 · 3D HUB</div>
+              <div style="padding:14px; background:#171a22; border:1px solid var(--rule); font-size:12px;">NODE B1 · FINANCE</div>
+              <div style="padding:14px; background:#171a22; border:1px solid var(--rule); font-size:12px;">NODE C1 · VAULT</div>
+              <div style="padding:14px; background:#171a22; border:1px solid var(--rule); font-size:12px;">NODE A2 · COMBAT</div>
+              <div style="padding:14px; background:#171a22; border:1px solid var(--rule); font-size:12px;">NODE B2 · SYNTH</div>
+              <div style="padding:14px; background:#171a22; border:1px solid var(--rule); font-size:12px;">NODE C2 · VISION</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INSTALLED SKILLS & ROUTINES -->
+    <section id="part-skills">
+      <div class="asp-section-head">
+        <div>
+          <div class="asp-kicker">PART III // INSTALLED GLOBAL SKILLS &amp; DROP-IN ROUTINES</div>
+          <h2>Skill Paths, Routines &amp; Where to Launch Results</h2>
+        </div>
+      </div>
+
+      <div class="asp-patterns-grid">
+        <div class="am-anchor-card">
+          <div class="asp-kicker" style="color:var(--cyan);">SKILL 1 // ATLAS-MOTION-SCROLL-WORLD</div>
+          <p style="font-size:13px; color:var(--muted);">Included routines: <code>routines/atlas-motion-routine.{js,css}</code>.</p>
+          <pre class="asp-code">AtlasMotionRoutine.initAll({
+  gridCanvas: "#background-grid",
+  flipperSelector: ".is-flipper",
+  charTargetSelector: "[data-am-chars]"
+});</pre>
+        </div>
+
+        <div class="am-anchor-card">
+          <div class="asp-kicker" style="color:var(--green);">SKILL 2 // SCROLL-DESIGN-8-PATTERNS</div>
+          <p style="font-size:13px; color:var(--muted);">Included routines: <code>routines/scroll-8-patterns-routine.{js,css}</code>.</p>
+          <pre class="asp-code">Scroll8Patterns.initAll({
+  vhCssVar: "--app-vh",
+  revealSelector: "[data-scroll-reveal]",
+  horizontalSelector: "[data-scroll-horizontal]",
+  parallaxSelector: "[data-scroll-parallax]"
+});</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./routines/atlas-motion-routine.js"></script>
+  <script src="./routines/scroll-8-patterns-routine.js"></script>
+  <script type="module">
+    import * as THREE from "./assets/vendor/three/three.module.js";
+
+    // Initialize installed routines cleanly
+    window.AtlasMotionRoutine.initAll();
+    window.Scroll8Patterns.initAll();
+
+    document.getElementById("btnReplayChars").onclick = () => {
+      window.AtlasMotionRoutine.replayChars("#aspHeroHeadline");
+    };
+
+    // --- AM-05 + AM-06: Three.js Wireframe Exploded Motor Stage (with 2D fallback safety) ---
+    const canvas3d = document.getElementById("atlasThreeCanvas");
+    const stepDots = Array.from(document.querySelectorAll("#amStepDots .am-step-dot"));
+    const stepCards = Array.from(document.querySelectorAll("#amStepsList .asp-step-card"));
+    const slider = document.getElementById("amExplodeSlider");
+    const counterEl = document.getElementById("amStepCounter");
+    const stageCodeEl = document.getElementById("amStageCode");
+    const STAGE_CODES = ["01-INTEGRATE", "02-EVALUATE", "03-MANUFACTURE", "04-INNOVATE"];
+
+    let explodeNorm = 0.15;
+    let activeStep = 0;
+
+    function setStage(stepIdx, fromSlider) {
+      activeStep = Math.max(0, Math.min(3, stepIdx));
+      counterEl.textContent = `0${activeStep + 1} / 04`;
+      stageCodeEl.textContent = STAGE_CODES[activeStep];
+      stepDots.forEach((d, i) => d.classList.toggle("is-active", i === activeStep));
+      stepCards.forEach((c, i) => c.classList.toggle("is-active", i === activeStep));
+      if (!fromSlider) {
+        const pct = Math.round((activeStep / 3) * 100);
+        slider.value = String(pct);
+        explodeNorm = pct / 100;
+      }
+    }
+
+    stepDots.forEach((d) => d.addEventListener("click", () => setStage(Number(d.dataset.step), false)));
+    stepCards.forEach((c) => c.addEventListener("click", () => setStage(Number(c.dataset.step), false)));
+    slider.addEventListener("input", () => {
+      explodeNorm = Number(slider.value) / 100;
+      setStage(Math.min(3, Math.floor(explodeNorm * 3.99)), true);
+    });
+
+    (function initThreeWireframeStage() {
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, alpha: true });
+      } catch (e) {
+        renderer = null;
+      }
+      if (!renderer) {
+        const ctx = canvas3d.getContext("2d");
+        if (!ctx) return;
+        function drawFallback(t) {
+          const w = (canvas3d.width = canvas3d.clientWidth || 640);
+          const h = (canvas3d.height = canvas3d.clientHeight || 360);
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = "#f4f1ea";
+          for (let i = -2; i <= 2; i++) {
+            const offset = i * (20 + explodeNorm * 58);
+            ctx.beginPath();
+            ctx.ellipse(w * 0.5 + offset, h * 0.5, 42 + Math.abs(i) * 8, 86, 0.25 * Math.sin(t * 0.001), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          requestAnimationFrame(drawFallback);
+        }
+        requestAnimationFrame(drawFallback);
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1.7, 0.1, 100);
+      camera.position.set(3.2, 1.4, 5.2);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const rings = [];
+      const specs = [
+        { r: 1.15, tube: 0.18, color: 0xf4f1ea, zBase: -0.9 },
+        { r: 0.92, tube: 0.16, color: 0x31a8ff, zBase: -0.3 },
+        { r: 0.72, tube: 0.14, color: 0xe9a23b, zBase: 0.3 },
+        { r: 1.05, tube: 0.10, color: 0xf4f1ea, zBase: 0.9 }
+      ];
+      specs.forEach((s) => {
+        const geom = new THREE.TorusGeometry(s.r, s.tube, 10, 28);
+        const edges = new THREE.EdgesGeometry(geom);
+        const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: s.color }));
+        line.userData.zBase = s.zBase;
+        group.add(line);
+        rings.push(line);
+      });
+
+      function resizeThree() {
+        const w = canvas3d.clientWidth || 640;
+        const h = canvas3d.clientHeight || 360;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / Math.max(1, h);
+        camera.updateProjectionMatrix();
+      }
+      resizeThree();
+      window.addEventListener("resize", resizeThree, { passive: true });
+
+      const reduced = window.Scroll8Patterns.prefersReduced();
+      function animate(t) {
+        const sec = reduced ? 0 : t * 0.001;
+        const spread = 0.55 + explodeNorm * 2.15;
+        rings.forEach((r, idx) => {
+          r.position.z = r.userData.zBase * spread;
+          r.rotation.z = sec * (0.25 + idx * 0.08);
+        });
+        group.rotation.y = Math.PI * 0.24 + Math.sin(sec * 0.45) * 0.18 + explodeNorm * 0.35;
+        group.rotation.x = 0.18 + explodeNorm * 0.22;
+        camera.position.set(3.2 - explodeNorm * 0.9, 1.3 + explodeNorm * 0.5, 5.2 - explodeNorm * 0.7);
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    // --- AM-08: Interactive 6-Plate Gallery Switcher ---
+    const PLATES = [
+      ["AM-08 // PLATE 01 — STATOR WINDING TOPOLOGY", "#31a8ff", "12-Slot Concentric Coil Matrix"],
+      ["AM-08 // PLATE 02 — HALBACH ROTOR ARRAY", "#e9a23b", "Radial Flux Vector Ring Alignment"],
+      ["AM-08 // PLATE 03 — MAGNETIC FIELD FLUX", "#9d7bff", "Quadrature Air-Gap Field Map"],
+      ["AM-08 // PLATE 04 — THERMAL DISSIPATION", "#ff5a1f", "Housing Fin Convection Telemetry"],
+      ["AM-08 // PLATE 05 — VECTOR CAD PIPELINE", "#4df0b0", "Parametric Mesh & Constraint Spec"],
+      ["AM-08 // PLATE 06 — ALLIED VOLUME SCALE", "#f4f1ea", "Automated Line QC Tolerance Gate"]
+    ];
+    const gCanvas = document.getElementById("amGalleryCanvas");
+    const gCtx = gCanvas.getContext("2d");
+    const gTitle = document.getElementById("amGalleryTitle");
+    const gDesc = document.getElementById("amGalleryDesc");
+    function drawPlate(idx) {
+      const [title, col, sub] = PLATES[idx] || PLATES[0];
+      gTitle.textContent = title;
+      gDesc.textContent = `${sub} — active gallery plate switched cleanly without DOM reflow.`;
+      document.querySelectorAll("#amGalleryThumbs .am-gallery-thumb").forEach((b, i) => {
+        b.classList.toggle("is-active", i === idx);
+      });
+      const w = gCanvas.width;
+      const h = gCanvas.height;
+      gCtx.clearRect(0, 0, w, h);
+      gCtx.strokeStyle = "rgba(255,255,255,0.08)";
+      for (let x = 20; x < w; x += 34) {
+        gCtx.beginPath(); gCtx.moveTo(x, 0); gCtx.lineTo(x, h); gCtx.stroke();
+      }
+      gCtx.strokeStyle = col;
+      gCtx.lineWidth = 2;
+      const count = 8 + idx * 4;
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2;
+        gCtx.beginPath();
+        gCtx.arc(w * 0.5, h * 0.5, 28 + (i % 3) * 24, a, a + 0.45);
+        gCtx.stroke();
+      }
+      gCtx.fillStyle = "#f4f1ea";
+      gCtx.font = "13px monospace";
+      gCtx.fillText(sub.toUpperCase(), 18, h - 18);
+    }
+    drawPlate(0);
+    document.querySelectorAll("#amGalleryThumbs .am-gallery-thumb").forEach((btn) => {
+      btn.addEventListener("click", () => drawPlate(Number(btn.dataset.plate)));
+    });
+
+    // --- PART II: Decision Selector ---
+    const GOALS = {
+      discovery: [
+        "RECOMMENDED: PATTERN 2 (INFINITE SCROLL)",
+        "Best for homogeneous streams where discovery beats item comparison. Keep an accessible Load More fallback when screen-reader focus or URL return matters.",
+        "AVOID ON: E-COMMERCE SEARCH & FOOTER ACCESS"
+      ],
+      search: [
+        "RECOMMENDED: PAGINATION OR 'LOAD MORE' HYBRID (BAYMARD)",
+        "Supports item comparison, bookmarks, shareable URLs, back-to-position, and footer access while keeping initial page load snappy.",
+        "AVOID ON: DO NOT AUTO-INFINITE-SCROLL CATALOGS"
+      ],
+      story: [
+        "RECOMMENDED: PATTERN 4 (SCROLLYTELLING) + PATTERN 1 (PARALLAX)",
+        "Scrub timelines and unfold annotations progressively via GSAP ScrollTrigger or Scrollama IntersectionObserver. Enforce prefers-reduced-motion.",
+        "AVOID ON: ROUTINE BLOGS OR SEO-HEAVY MOBILE CORE"
+      ],
+      tour: [
+        "RECOMMENDED: PATTERN 5 (SNAP SCROLLING) + PATTERN 7 (REVEALS)",
+        "Pure-CSS y mandatory alignment snaps slide tours cleanly on desktop and mobile; animate only GPU transform + opacity inside slides.",
+        "AVOID ON: MANDATORY SNAP OVER LONG-FORM ARTICLES"
+      ],
+      portfolio: [
+        "RECOMMENDED: PATTERN 3 (HORIZONTAL) OR PATTERN 8 (2D GRID)",
+        "Visual-first showcases thrive with X-snap galleries or 2D spatial grids. Add arrow keys, skip links, and WCAG 400%-zoom 1D fallback.",
+        "WCAG 2.1: MUST COLLAPSE TO 1D AT 400% ZOOM"
+      ]
+    };
+    document.querySelectorAll(".asp-matrix-bar .asp-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".asp-matrix-bar .asp-btn").forEach((b) => b.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        const [t, b, w] = GOALS[btn.dataset.goal];
+        document.getElementById("s8AdviceTitle").textContent = t;
+        document.getElementById("s8AdviceBody").textContent = b;
+        document.getElementById("s8AdviceWarn").textContent = w;
+      });
+    });
+
+    // Pattern 1 Mini Parallax inside card box
+    const p1Box = document.getElementById("demoP1Box");
+    const p1Bg = document.getElementById("demoP1Bg");
+    p1Box.addEventListener("scroll", () => {
+      if (window.Scroll8Patterns.prefersReduced()) return;
+      p1Bg.style.transform = `translate3d(0, ${(p1Box.scrollTop * 0.42).toFixed(1)}px, 0)`;
+    }, { passive: true });
+
+    // Pattern 2 Load More vs Infinite Toggle
+    let p2Count = 3;
+    let p2Auto = false;
+    const btnP2Toggle = document.getElementById("btnToggleP2Mode");
+    const btnP2Load = document.getElementById("btnP2LoadMore");
+    const p2Extra = document.getElementById("demoP2Extra");
+    const p2Status = document.getElementById("demoP2Status");
+    function appendP2Items(n) {
+      for (let i = 0; i < n; i++) {
+        p2Count++;
+        const row = document.createElement("div");
+        row.style.cssText = "padding:6px 8px; background:#181a20; border:1px solid var(--rule); font-size:12px; margin-bottom:6px;";
+        row.textContent = `Record #0${p2Count} — Appended Stream Batch`;
+        p2Extra.appendChild(row);
+      }
+      p2Status.textContent = `Showing ${p2Count} items · ${p2Auto ? "Auto-loading bottom sentinel" : "Footer & position preserved"}`;
+    }
+    btnP2Load.addEventListener("click", () => appendP2Items(2));
+    btnP2Toggle.addEventListener("click", () => {
+      p2Auto = !p2Auto;
+      btnP2Toggle.textContent = p2Auto ? "MODE: AUTO INFINITE STREAM" : "MODE: LOAD MORE (BAYMARD)";
+      p2Status.textContent = `Showing ${p2Count} items · ${p2Auto ? "Scroll bottom auto-appends" : "Click Load More to control batches"}`;
+    });
+    document.getElementById("demoP2List").addEventListener("scroll", (e) => {
+      if (!p2Auto) return;
+      const box = e.currentTarget;
+      if (box.scrollTop + box.clientHeight >= box.scrollHeight - 8 && p2Count < 11) {
+        appendP2Items(2);
+      }
+    }, { passive: true });
+
+    // Pattern 3 Buttons
+    const p3Track = document.getElementById("p3Track");
+    document.getElementById("p3Prev").onclick = () => p3Track.scrollBy({ left: -190, behavior: "smooth" });
+    document.getElementById("p3Next").onclick = () => p3Track.scrollBy({ left: 190, behavior: "smooth" });
+
+    // Pattern 4 Scrollytelling Step Sync
+    const p4Box = document.getElementById("demoP4Steps");
+    const p4Readout = document.getElementById("demoP4Readout");
+    p4Box.addEventListener("scroll", () => {
+      const steps = Array.from(p4Box.querySelectorAll("[data-story]"));
+      const mid = p4Box.scrollTop + p4Box.clientHeight * 0.45;
+      let chosen = steps[0];
+      steps.forEach((s) => { if (s.offsetTop <= mid) chosen = s; });
+      p4Readout.textContent = chosen.dataset.story;
+    }, { passive: true });
+
+    // Pattern 5 Mandatory vs Proximity toggle
+    const p5Box = document.getElementById("demoP5Box");
+    const btnP5 = document.getElementById("btnP5Toggle");
+    let p5Mand = true;
+    btnP5.onclick = () => {
+      p5Mand = !p5Mand;
+      p5Box.classList.toggle("s8-snap-mandatory", p5Mand);
+      p5Box.classList.toggle("s8-snap-proximity", !p5Mand);
+      btnP5.textContent = p5Mand ? "SNAP: Y MANDATORY" : "SNAP: Y PROXIMITY";
+    };
+
+    // Pattern 7 Replay Reveals
+    document.getElementById("btnReplayReveals").onclick = () => {
+      const tiles = document.querySelectorAll(".p7-tile");
+      tiles.forEach((t) => t.classList.remove("is-revealed"));
+      setTimeout(() => tiles.forEach((t) => t.classList.add("is-revealed")), 180);
+    };
+
+    // Pattern 8 WCAG 400%-Zoom Safe Collapse Toggle
+    const p8Btn = document.getElementById("btnP8Wcag");
+    const p8Grid = document.getElementById("demoP8Grid");
+    let p8Safe = false;
+    p8Btn.onclick = () => {
+      p8Safe = !p8Safe;
+      p8Grid.style.gridTemplateColumns = p8Safe ? "1fr" : "repeat(3, minmax(220px, 1fr))";
+      p8Grid.style.width = p8Safe ? "100%" : "max-content";
+      p8Btn.textContent = p8Safe ? "WCAG 400% SAFE: 1D" : "WCAG 400% SAFE: 2D";
+    };
+  </script>
+</body>
+</html>

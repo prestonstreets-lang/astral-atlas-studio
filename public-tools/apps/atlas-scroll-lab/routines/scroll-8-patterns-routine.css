@@ -1,0 +1,120 @@
+/* Scrolling Designs: 8 Patterns & Accessibility Guardrails */
+:root {
+  --app-vh: 1vh;
+}
+
+/* Pattern 1: GPU-composited Parallax Layer */
+[data-scroll-parallax] {
+  will-change: transform;
+  transform: translate3d(0, var(--s8-py, 0px), 0);
+}
+
+/* Pattern 3: Horizontal Snap Gallery with Focus/Skip ergonomics */
+.s8-horizontal-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.s8-horizontal-track > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.s8-skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.s8-skip-link:focus {
+  position: static;
+  display: inline-block;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  background: #31a8ff;
+  color: #050816;
+  font-weight: 600;
+}
+
+/* Pattern 5: Vertical Snap Containers (Mandatory vs Proximity) */
+.s8-snap-mandatory {
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+
+.s8-snap-proximity {
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+}
+
+.s8-snap-mandatory > *,
+.s8-snap-proximity > * {
+  scroll-snap-align: start;
+}
+
+/* Pattern 6: Safe Fixed Background Layer (NEVER background-attachment: fixed) */
+.s8-fixed-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(var(--app-vh, 1vh) * 52);
+}
+
+.s8-fixed-stage-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.s8-fixed-stage-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pattern 7: GPU-only Transform + Opacity IntersectionObserver Reveals */
+[data-scroll-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s ease;
+}
+
+[data-scroll-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Pattern 8: Multi-Directional Grid with Mandatory WCAG 400%-Zoom 1D Collapse */
+.s8-multidir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 14px;
+  width: max-content;
+  min-width: 100%;
+}
+
+@media (max-width: 900px) {
+  /* Collapse 2D panning into safe vertical stacking under high zoom / small viewports */
+  .s8-multidir-viewport[data-wcag-safe="true"] .s8-multidir-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-parallax] {
+    transform: none !important;
+  }
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .s8-horizontal-track,
+  .s8-snap-mandatory,
+  .s8-snap-proximity {
+    scroll-behavior: auto !important;
+  }
+}
